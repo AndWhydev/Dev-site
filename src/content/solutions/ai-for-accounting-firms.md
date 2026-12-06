@@ -49,6 +49,8 @@ sources:
     url: "https://www.legislation.gov.au/F2015L00249/latest/text"
     publisher: "Federal Register of Legislation"
 related:
+  - title: "Can ChatGPT or Claude read your Xero data?"
+    href: "/guides/can-chatgpt-or-claude-read-xero-data"
   - title: "AI knowledge bases for professional services firms"
     href: "/solutions/professional-services-knowledge-base"
   - title: "Using personal information in AI systems under the Privacy Act"

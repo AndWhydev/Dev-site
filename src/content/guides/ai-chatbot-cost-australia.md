@@ -56,6 +56,8 @@ sources:
     url: "https://www.rba.gov.au/statistics/frequency/exchange-rates.html"
     publisher: "Reserve Bank of Australia"
 related:
+  - title: "Fin (formerly Intercom) or a custom AI support agent?"
+    href: "/guides/intercom-fin-vs-custom-ai-support-agent"
   - title: "AI agents vs chatbots vs workflow automation"
     href: "/guides/ai-agents-vs-chatbots-vs-automation"
   - title: "How much does a RAG knowledge base cost?"

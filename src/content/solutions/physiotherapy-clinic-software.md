@@ -51,6 +51,8 @@ sources:
     url: "https://www.conducthq.com/journal/how-much-does-software-development-cost-in-australia/"
     publisher: "Conduct"
 related:
+  - title: "Should a physio clinic build its own exercise app or use Physitrack?"
+    href: "/guides/build-own-physio-exercise-app-or-physitrack"
   - title: "Software for paediatric speech pathology and OT clinics"
     href: "/solutions/paediatric-therapy-clinic-software"
   - title: "AI in healthcare: privacy, TGA rules and My Health Record"
