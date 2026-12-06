@@ -58,6 +58,8 @@ sources:
     url: "https://www.rba.gov.au/statistics/frequency/exchange-rates.html"
     publisher: "Reserve Bank of Australia"
 related:
+  - title: "Do you have to tell callers they're talking to AI?"
+    href: "/guides/tell-callers-they-are-talking-to-ai"
   - title: "How much does an AI agent cost in Australia?"
     href: "/guides/ai-agent-cost-australia"
   - title: "LLM running costs"
