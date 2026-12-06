@@ -14,14 +14,14 @@ method:
   - "The five year comparison is hypothetical arithmetic for an operator moving 10,000 consignments a month, not a quote."
   - "Electronic work diary rules come from the NHVR's EWD pages and guidelines for transport operators."
 takeaways:
-  - "Australian TMS platforms such as Transvirtual price per consignment, with listed starting prices from about A$0.40 a consignment at the time of writing."
-  - "At 10,000 consignments a month, that is about A$48,000 a year, well under the yearly cost of owning a full custom TMS."
+  - "Australian TMS platforms such as Transvirtual price per consignment, with a listed starting price of A$0.45 a consignment at the time of writing."
+  - "At 10,000 consignments a month, that is about A$54,000 a year, well under the yearly cost of owning a full custom TMS."
   - "The custom work that pays off usually sits around the TMS: contract rating, portals, checks and integrations."
   - "Don't build your own electronic work diary. Only NHVR approved EWDs can replace the written diary, and approval is a separate process."
   - "A full custom TMS makes sense for unusual freight, very high volumes, or when the software itself is what you sell."
 faqs:
   - q: "How much does transport management software cost in Australia?"
-    a: "Published listings at the time of writing show Transvirtual from about A$0.40 per consignment on usage based pricing, MachShip with a listed starting price of $549 on usage based pricing, and Consignmate at $199 a month for the first user, $69 for each extra user and $29 per driver. Vendors quote on volume and modules, so get a quote at your real consignment numbers."
+    a: "Published listings at the time of writing show Transvirtual from A$0.45 per consignment on usage based pricing, MachShip with a listed starting price of $549 on usage based pricing, and Consignmate at $199 a month for the first user, $69 for each extra user and $29 per driver. Vendors quote on volume and modules, so get a quote at your real consignment numbers."
   - q: "How much does it cost to build a custom TMS?"
     a: "A full TMS with dispatch, rating, driver app, proof of delivery, invoicing and integrations is a large system, typically in the $150,000 to $500,000 or more band for Australian custom software (AUD, ex GST), plus 15 to 20% of the build each year for maintenance and hosting. Smaller builds around an existing TMS usually cost far less."
   - q: "Can we build our own electronic work diary?"
@@ -88,7 +88,7 @@ Our general guide to [build vs buy](/guides/build-vs-buy-software) covers the sa
 
 | Platform | Pricing model in the listing | Listed starting price |
 |---|---|---|
-| Transvirtual | Usage based, per consignment | From about A$0.40 |
+| Transvirtual | Usage based, per consignment | From A$0.45 |
 | MachShip | Usage based | From $549 (period not stated in the listing) |
 | Consignmate | Per user and per driver | $199 a month for the first user, $69 for each extra user, $29 per driver |
 
@@ -102,11 +102,11 @@ These are directory listings, not quotes. Ask each vendor to price your real vol
 
 **At 10,000 consignments a month, a per consignment TMS is still well under the cost of owning a full custom one.** Hypothetical arithmetic, AUD ex GST:
 
-| | Subscription TMS at A$0.40 a consignment | Custom TMS, $250,000 build |
+| | Subscription TMS at A$0.45 a consignment | Custom TMS, $250,000 build |
 |---|---|---|
-| Year 1 | $48,000 | $250,000 build, plus hosting |
-| Each later year | $48,000 | About $37,500 to $50,000 maintenance, plus hosting |
-| Five years | About $240,000 | About $400,000 to $450,000, plus hosting |
+| Year 1 | $54,000 | $250,000 build, plus hosting |
+| Each later year | $54,000 | About $37,500 to $50,000 maintenance, plus hosting |
+| Five years | About $270,000 | About $400,000 to $450,000, plus hosting |
 
 The subscription total assumes volumes stay at 10,000 a month and the price doesn't change. Even if your real rate is higher or you add modules, the gap is wide. A full build starts to compete only at much higher volumes, or when the subscription forces costly workarounds every day.
 

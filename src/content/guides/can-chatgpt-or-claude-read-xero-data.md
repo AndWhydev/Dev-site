@@ -12,7 +12,7 @@ method:
   - "What each tool can read and do comes from Xero's own product pages for the Claude connector and the ChatGPT plugin, checked in December 2026, and from Xero's May 2026 media release."
   - "The note on the early connector's limits comes from IT Brief's June 2026 report, which listed the tools exposed at the time."
   - "What the developer route can do comes from the published Xero MCP server package listing, which lists its create and update tools."
-  - "The AI training restriction and the move to usage based developer pricing come from Xero's Developer Platform Terms and reporting on the 2 March 2026 change."
+  - "The AI training restriction and the move to usage based developer pricing come from Xero's Developer Platform Terms, which bind existing developers from 2 March 2026, and from The Register's reporting on the fee change."
 takeaways:
   - "Xero's official Claude connector and ChatGPT plugin both read live Xero data and answer in plain English."
   - "Both are read only. Nothing changes in Xero unless a person changes it."
@@ -23,7 +23,7 @@ faqs:
   - q: "Can Claude read my Xero data?"
     a: "Yes. Xero built an official connector for Claude. You add it from Claude's connectors directory, sign in with your Xero login and choose the organisation. Xero's page says it works with a free or paid Claude account and needs an active Xero subscription, and that the connector itself is free."
   - q: "Can ChatGPT read my Xero data?"
-    a: "Yes. Xero's plugin for ChatGPT went live in September 2026 and works in ChatGPT Chat, Work and Codex. Like the Claude connector, Xero describes it as a read only connection that follows your Xero permissions. Which ChatGPT plans can install it depends on OpenAI's rules for your plan and region."
+    a: "Yes. Xero's plugin for ChatGPT went live in September 2026 and works in ChatGPT Chat, Work and Codex. Like the Claude connector, Xero describes it as a free, read only connection that follows your Xero permissions and needs an active Xero subscription. Which features you see can still depend on your ChatGPT plan, workspace and region."
   - q: "Can Claude or ChatGPT create invoices in Xero?"
     a: "Not through Xero's official connector or plugin. Xero says Claude can't create, edit, approve, reconcile or pay through the connector. Creating records needs a developer route, such as Xero's MCP server or a custom integration on the Xero API, ideally with a person approving each change."
   - q: "Is my Xero data used to train AI?"
@@ -41,6 +41,9 @@ sources:
     publisher: "Xero"
   - title: "Xero Wherever You Work: Real-Time Financial Intelligence in Claude for Small Business and ChatGPT"
     url: "https://blog.xero.com/product-updates/claude-for-small-business-chatgpt-ai-integrations-launch/"
+    publisher: "Xero"
+  - title: "Xero expands OpenAI integration, bringing month end close review to ChatGPT for Accounting"
+    url: "https://blog.xero.com/us/news-events/openai-integration-chatgpt-for-accounting/"
     publisher: "Xero"
   - title: "Xero plugin in ChatGPT"
     url: "https://www.xero.com/campaign/chatgpt-xero-plugin/"
@@ -75,7 +78,7 @@ service:
 
 ## Can Claude read your Xero data?
 
-**Yes. Xero built an official Claude connector that reads your live Xero data, and it has been available worldwide since 12 May 2026.** You add it from Claude's connectors directory, sign in with your normal Xero login and pick the organisation. There is no developer setup.
+**Yes. Xero built an official Claude connector that reads your live Xero data, and it has been live since 12 May 2026.** You add it from Claude's connectors directory, sign in with your normal Xero login and pick the organisation. There is no developer setup.
 
 Xero's Australian page says the connector can read profit and loss, cash, financial position, invoices, customers, uncoded transactions and draft invoices for the connected organisation. Answers link back to the Xero report, invoice or contact they came from, so you can check before you act. It needs an active Xero subscription and a Claude account on a free or paid plan, and the connector itself is free.
 
@@ -93,7 +96,7 @@ Xero has since added accountant workflows in ChatGPT for Accounting, such as mon
 | Reads | Live data for the organisation you connect, within your Xero permissions | Live data for the organisation you connect, within your Xero permissions |
 | Writes to Xero | No | No |
 | Setup | Add from Claude's connectors directory, sign in to Xero | Add the plugin in ChatGPT, sign in to Xero |
-| Cost to connect | Free, with an active Xero subscription | Depends on your ChatGPT plan |
+| Cost to connect | Free, with an active Xero subscription | Free, with an active Xero subscription |
 | Good for | Quick answers on profit, cash, overdue invoices, top customers | The same, plus ChatGPT's accounting skills where available |
 
 ## What can't they do?
@@ -124,7 +127,7 @@ The developer route here is the Xero API, or Xero's open source MCP server, whic
 **Since 2 March 2026, Xero's developer terms prohibit using data from its API to train AI or machine learning models, and developers now pay usage based fees.** Two practical effects for a business owner:
 
 - **Be wary of any vendor offering to "train a model on your books" through the API.** Under Xero's terms, that isn't allowed. Using your data to answer questions in the moment, the way the connector does, is a different thing.
-- **Integration costs have shifted.** Apps that pull a lot of transaction data now pay Xero for it, and some app vendors raised prices after the change. Ask any integration vendor how Xero's fees are passed on.
+- **Integration costs have shifted.** Apps that pull a lot of transaction data now pay Xero for it, and some app vendors warned they may pass those costs on. Ask any integration vendor how Xero's fees are passed on.
 
 ## How should a business start?
 

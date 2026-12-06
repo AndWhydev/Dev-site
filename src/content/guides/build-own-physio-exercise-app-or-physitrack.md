@@ -9,7 +9,7 @@ published: 2026-12-06
 updated: 2026-12-06
 summary: "For most clinics, no. At list prices, Physitrack's home exercise program costs a 15 physio clinic about US$4,300 a year, while a branded exercise app typically costs A$80,000 or more to build. A custom app earns its keep when it also runs rebooking, packages, group programs and progress your clinicians designed. Watch TGA rules if it adjusts treatment."
 method:
-  - "Physitrack's prices are its published US dollar list prices, checked in December 2026. Australian pricing may differ, so ask for a local quote."
+  - "Physitrack's prices are its published US dollar list prices, checked in December 2026. Its pricing FAQ says countries outside the eurozone, including Australia, pay the US dollar price before tax."
   - "Custom app ranges come from our app development cost guide, which combines published Australian sources. Maintenance is assumed at 15 to 20% of the build a year."
   - "The yearly comparison is hypothetical arithmetic for a 15 physio clinic, using an assumed US$0.66 per Australian dollar. It is not a quote."
   - "TGA points come from the TGA's guidance on software based medical devices, excluded software and the general health and wellness exclusion. This page is general information, not regulatory advice."
@@ -21,7 +21,7 @@ takeaways:
   - "Software that monitors recovery and changes treatment can be a medical device under TGA rules, so check intended purpose early."
 faqs:
   - q: "How much does Physitrack cost in Australia?"
-    a: "Physitrack's pricing page lists its home exercise program at US$23.99 per practitioner a month and its EMR at US$39.99 per practitioner a month at the time of writing, with add ons such as telehealth priced separately. The page shows US dollar prices, so ask Physitrack for Australian pricing and any multi clinic discount."
+    a: "Physitrack's pricing page lists its home exercise program at US$23.99 per practitioner a month and its EMR at a US$39.99 founder rate for clinics signing up before 1 January 2027, with add ons such as telehealth priced separately. Physitrack's FAQ says clinics outside the eurozone pay these US dollar prices before tax, so ask about multi clinic or enterprise rates."
   - q: "How much does it cost to build a physio exercise app?"
     a: "Published Australian ranges put a standard business app on iOS and Android at about $50,000 to $120,000 (AUD, ex GST). An exercise app with a video library, program builder, patient progress tracking and a clinician portal usually lands in the upper part of that band or above it. Budget 15 to 20% of the build a year for maintenance."
   - q: "Can I get a branded version of Physitrack?"
@@ -82,12 +82,12 @@ service:
 | Product | Listed price per practitioner a month |
 |---|---|
 | Home exercise program | US$23.99, with a two week free trial |
-| EMR (practice management) | US$39.99 founder rate, listed as down from US$59.99 |
+| EMR (practice management) | US$39.99 founder rate for sign ups before 1 January 2027, listed as down from US$59.99 |
 | Home exercise program for EMR customers | US$17.99 add on |
 | Telehealth Pro | US$11.99 add on |
 | Enterprise, including white labelling | Custom pricing |
 
-These are US dollar list prices. Ask Physitrack for Australian pricing and a multi clinic rate.
+Australian clinics pay these US dollar prices before tax, according to Physitrack's FAQ. Ask about multi clinic or enterprise rates.
 
 ## What does building your own app cost?
 

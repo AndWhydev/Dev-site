@@ -83,7 +83,7 @@ That doesn't mean you can stay quiet. Three existing sets of rules already reach
 | Rule | Applies to | What it means for AI calls |
 |---|---|---|
 | Australian Consumer Law, misleading conduct | Every business call, inbound and outbound | Don't let people believe a bot is a person when that belief matters to them |
-| Telemarketing Industry Standard 2017 and Do Not Call Register Act | Outbound marketing and research calls | Same hours, caller ID, identification and opt out rules as a person |
+| Telemarketing Industry Standard 2017 and Do Not Call Register Act | Outbound marketing calls (research calls follow the standard with their own hours) | Same register, hours, caller ID, identification and opt out rules as a person |
 | Privacy Act, APP 5 | Calls that collect personal information, if the Privacy Act covers your business | Tell people what you collect and why |
 | State surveillance and listening device laws | Recorded calls | Consent rules for recording differ by state |
 

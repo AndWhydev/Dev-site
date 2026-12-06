@@ -15,17 +15,17 @@ method:
   - "The break even example is hypothetical: a A$50,000 build spread over three years, maintenance at 15% of the build a year, an assumed A$600 a month for model usage and hosting, and an assumed exchange rate of US$0.66 per Australian dollar. It is arithmetic, not a quote."
 takeaways:
   - "Fin charges US$0.99 per outcome, only when it resolves the conversation or completes a configured outcome."
-  - "On another helpdesk, Fin has a minimum of 50 outcomes a month; with Intercom's helpdesk, seats start from US$19 a month."
+  - "On another helpdesk, Fin has a US$49 monthly minimum that includes 50 outcomes; with Intercom's helpdesk, seats start from US$19 a month."
   - "Fin is now owned by Salesforce, which completed the acquisition on 10 September 2026."
   - "A custom agent costs more up front but nothing per resolution, so it wins at high volume or when answers need your own systems."
   - "On this guide's hypothetical numbers, the two cost about the same at roughly 1,700 resolutions a month."
 faqs:
   - q: "How much does Fin cost?"
-    a: "At the time of writing, Fin's pricing page lists US$0.99 per outcome. Running Fin on your existing helpdesk, such as Salesforce or HubSpot, has a minimum of 50 outcomes a month. Using Fin with Intercom's own helpdesk adds helpdesk seats from US$19 a month each. Messaging channels such as SMS and phone are usage priced on top."
+    a: "At the time of writing, Fin's pricing page lists US$0.99 per outcome. Running Fin on your existing helpdesk, such as Salesforce or HubSpot, has a US$49 monthly minimum, which includes 50 outcomes. Using Fin with Intercom's own helpdesk adds helpdesk seats from US$19 a month each. Messaging channels such as SMS and phone are usage priced on top."
   - q: "What counts as an outcome in Fin?"
     a: "Intercom's pricing page says you're charged at most once per conversation, and not at all if Fin can't answer, fails to perform an action, or the customer asks for a human. Check Fin's current definitions before you budget, because they decide what you actually pay."
   - q: "Is Intercom the same company as Fin?"
-    a: "Yes. Intercom renamed itself Fin in 2026, and Salesforce announced on 10 September 2026 that it had completed its acquisition of Fin, formerly Intercom. Fin is still sold to work with other helpdesks, but it is now a Salesforce product."
+    a: "Yes. Intercom renamed the company Fin on 12 May 2026, keeping Intercom as the name of its helpdesk, and Salesforce announced on 10 September 2026 that it had completed its acquisition of Fin, formerly Intercom. Fin is still sold to work with other helpdesks, but it is now a Salesforce product."
   - q: "How much does a custom AI support agent cost in Australia?"
     a: "Published Australian ranges put a chatbot connected to your knowledge base and systems at about $30,000 to $80,000 (AUD, ex GST), and an agent that takes actions across systems at $80,000 to $250,000 or more. Running costs for model usage, hosting and monitoring are separate and recur monthly."
   - q: "When is a custom AI support agent cheaper than Fin?"
@@ -45,6 +45,9 @@ sources:
   - title: "Salesforce Completes Acquisition of Fin"
     url: "https://www.salesforce.com/news/press-releases/2026/09/10/salesforce-completes-acquisition-of-fin/"
     publisher: "Salesforce"
+  - title: "Today Intercom becomes Fin"
+    url: "https://www.intercom.com/blog/today-intercom-becomes-fin/"
+    publisher: "Intercom"
   - title: "AI Customer Service Pricing Models Compared"
     url: "https://fin.ai/learn/ai-customer-service-pricing-models"
     publisher: "Fin"
@@ -83,11 +86,11 @@ service:
 
 | How you run Fin | Price at the time of writing (December 2026) |
 |---|---|
-| On your existing helpdesk, such as Salesforce or HubSpot | US$0.99 per outcome, 50 outcomes a month minimum |
+| On your existing helpdesk, such as Salesforce or HubSpot | US$0.99 per outcome, with a US$49 monthly minimum that includes 50 outcomes |
 | With Intercom's helpdesk | US$0.99 per outcome, plus helpdesk seats from US$19 a month each on annual billing |
 | Extra channels such as SMS and phone | Usage priced on top |
 
-One more thing changed in 2026. Intercom renamed itself Fin, and on 10 September 2026 Salesforce announced it had completed its acquisition of Fin. Fin still works with other helpdesks, but if you run Zendesk or HubSpot, ask how the roadmap and pricing will treat non Salesforce customers over the life of your contract.
+One more thing changed in 2026. On 12 May the company renamed itself Fin, keeping Intercom as the helpdesk's name, and on 10 September 2026 Salesforce announced it had completed its acquisition of Fin. Fin still works with other helpdesks, but if you run Zendesk or HubSpot, ask how the roadmap and pricing will treat non Salesforce customers over the life of your contract.
 
 ## What does a custom AI support agent cost?
 
