@@ -64,8 +64,8 @@ export const PROFILES = {
   googleMaps: GOOGLE_MAPS_URL,
   linkedin: '', // TODO: LinkedIn company page URL
   youtube: '', // TODO: YouTube channel URL
-  clutch: '', // TODO: Clutch profile URL
-  goodfirms: '', // TODO: GoodFirms profile URL
+  clutch: 'https://clutch.co/profile/awlabs',
+  goodfirms: 'https://www.goodfirms.co/company/awlabs',
   designrush: '', // TODO: DesignRush profile URL
   yelp: '', // TODO: Yelp business page URL
   bingPlaces: '', // TODO: Bing Places listing URL
