@@ -51,6 +51,8 @@ sources:
     url: "https://www.conducthq.com/journal/how-much-does-software-development-cost-in-australia/"
     publisher: "Conduct"
 related:
+  - title: "Should a medical practice build its own AI scribe?"
+    href: "/guides/build-own-ai-scribe-medical-practice"
   - title: "AI in healthcare: privacy, TGA rules and My Health Record"
     href: "/solutions/ai-in-healthcare"
   - title: "Specialist medical practice software"

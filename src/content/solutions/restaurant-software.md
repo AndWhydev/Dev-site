@@ -66,6 +66,8 @@ sources:
     url: "https://expeed.com.au/articles/custom-software-cost-australia-2026"
     publisher: "Expeed Software"
 related:
+  - title: "Should my restaurant build its own ordering app or stay on Uber Eats?"
+    href: "/guides/restaurant-own-ordering-app-vs-uber-eats"
   - title: "Hotel software and AI in Australia"
     href: "/solutions/hotel-software"
   - title: "Registered club software"

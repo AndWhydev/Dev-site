@@ -70,6 +70,8 @@ related:
     href: "/guides/field-service-app-cost"
   - title: "How to build a subscription app in Australia"
     href: "/guides/subscription-app-development"
+  - title: "How much does an app cost per month to run?"
+    href: "/guides/app-running-cost-per-month"
   - title: "How much does a telehealth app cost to build in Australia?"
     href: "/guides/telehealth-app-cost"
   - title: "Gym management software in Australia"
