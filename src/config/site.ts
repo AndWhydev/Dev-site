@@ -22,6 +22,9 @@ export const GOOGLE_ADS_SEND_TO = 'AW-18585307986/onkSCJuGpr0dENKWlZ5F';
  */
 export const GHL_LEAD_WEBHOOK_URL = '';
 
+/** Google Search Console verification (URL prefix property https://www.awlabs.com.au/). Empty = no tag. */
+export const GOOGLE_SITE_VERIFICATION = 'gVVQYTBjtyG8frPX13rEI7W8syBfLByz93zkIh-q07w';
+
 /** Bing Webmaster Tools verification (the content of the msvalidate.01 meta tag). Empty = no tag. */
 export const BING_SITE_VERIFICATION = '';
 
@@ -64,8 +67,8 @@ export const PROFILES = {
   googleMaps: GOOGLE_MAPS_URL,
   linkedin: '', // TODO: LinkedIn company page URL
   youtube: '', // TODO: YouTube channel URL
-  clutch: '', // TODO: Clutch profile URL
-  goodfirms: '', // TODO: GoodFirms profile URL
+  clutch: 'https://clutch.co/profile/awlabs',
+  goodfirms: 'https://www.goodfirms.co/company/awlabs',
   designrush: '', // TODO: DesignRush profile URL
   yelp: '', // TODO: Yelp business page URL
   bingPlaces: '', // TODO: Bing Places listing URL
