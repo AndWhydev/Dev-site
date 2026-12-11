@@ -14,7 +14,7 @@ const [awlabs, awu] = await Promise.all([getReviews(PLACES.awlabs), getReviews(P
 const groups = [
   // AWLabs count comes from src/config/site.ts so it matches every other page.
   // All Webbed Up's count is never shown on AWLabs pages.
-  { id: 'awlabs', tab: 'AWLabs', name: 'AWLabs', note: 'Reviews of AWLabs on Google.', count: GOOGLE_REVIEW_COUNT, url: GOOGLE_REVIEWS_URL, data: awlabs },
+  { id: 'awlabs', tab: 'AWLabs', name: 'AWLabs', note: 'Reviews of AWLabs on Google. Some clients worked with Andy and the team before AWLabs launched in 2026, so a few reviews mention earlier work or the name All Webbed Labs.', count: GOOGLE_REVIEW_COUNT, url: GOOGLE_REVIEWS_URL, data: awlabs },
   { id: 'awu', tab: 'Our sister company All Webbed Up', name: 'Our sister company All Webbed Up', note: 'Reviews of our sister company All Webbed Up, a separate websites and marketing business, on Google.', count: null, url: null, data: awu },
 ].filter((g) => g.data);
 
