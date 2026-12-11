@@ -45,7 +45,7 @@ const videoSchema = {
       description: `“${s.quote}” ${s.outcome}.`,
       thumbnailUrl: `${SITE}/videos/testimonials/${s.file}.webp`,
       contentUrl: `${SITE}/videos/testimonials/${s.file}.mp4`,
-      uploadDate: '2026-11-04',
+      uploadDate: '2026-11-04T09:00:00+11:00',
       duration: iso(secs(s)),
       inLanguage: 'en-AU',
       ...(tx[s.file]?.transcript ? { transcript: tx[s.file].transcript } : {}),
