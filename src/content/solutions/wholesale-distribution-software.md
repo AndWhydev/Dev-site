@@ -60,6 +60,8 @@ sources:
     url: "https://expeed.com.au/articles/custom-software-cost-australia-2026"
     publisher: "Expeed Software"
 related:
+  - title: "Do I need EDI to supply Woolworths or Coles?"
+    href: "/guides/edi-woolworths-coles-suppliers"
   - title: "3PL warehouse software in Australia"
     href: "/solutions/3pl-warehouse-software"
   - title: "Food manufacturing software in Australia"

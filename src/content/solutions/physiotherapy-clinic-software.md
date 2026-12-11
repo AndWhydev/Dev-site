@@ -53,6 +53,8 @@ sources:
 related:
   - title: "Should a physio clinic build its own exercise app or use Physitrack?"
     href: "/guides/build-own-physio-exercise-app-or-physitrack"
+  - title: "How do I add Medicare and health fund claiming to custom software?"
+    href: "/guides/integrate-medicare-health-fund-claiming-custom-software"
   - title: "Software for paediatric speech pathology and OT clinics"
     href: "/solutions/paediatric-therapy-clinic-software"
   - title: "AI in healthcare: privacy, TGA rules and My Health Record"
