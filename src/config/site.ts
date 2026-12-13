@@ -33,7 +33,7 @@ export const LOCAL_ID = `${SITE_URL}/#localbusiness`;
 export const FOUNDER_ID = `${SITE_URL}/team/andy-taleb#person`;
 
 /** AWLabs Google Business Profile. Update the count by hand as reviews come in. */
-export const GOOGLE_REVIEW_COUNT = 40;
+export const GOOGLE_REVIEW_COUNT = 37;
 export const GOOGLE_RATING = 5.0;
 export const GOOGLE_PLACE_ID = 'ChIJ7SB3xTa7EmsRecxLdpkCzIQ';
 export const GOOGLE_MAPS_URL = 'https://maps.google.com/?cid=9569026166393392249';
