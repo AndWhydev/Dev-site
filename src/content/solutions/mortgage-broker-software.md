@@ -63,6 +63,8 @@ sources:
     url: "https://expeed.com.au/articles/custom-software-cost-australia-2026"
     publisher: "Expeed Software"
 related:
+  - title: "Should mortgage brokers collect bank statements through open banking (CDR) or screen scraping?"
+    href: "/guides/mortgage-broker-bank-statements-cdr-vs-screen-scraping"
   - title: "Consumer Data Right software: how to build with CDR data"
     href: "/guides/consumer-data-right-software"
   - title: "AI development for APRA-regulated financial services"
