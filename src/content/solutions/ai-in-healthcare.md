@@ -67,6 +67,8 @@ related:
     href: "/services/private-llm-deployment"
   - title: "How much does a telehealth app cost to build in Australia?"
     href: "/guides/telehealth-app-cost"
+  - title: "Does a wellness or fitness app need TGA approval in Australia?"
+    href: "/guides/wellness-fitness-app-tga-approval"
   - title: "Cosmetic and medispa clinic software"
     href: "/solutions/cosmetic-clinic-software"
   - title: "Dental practice management software in Australia"
