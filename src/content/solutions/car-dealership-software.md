@@ -55,6 +55,8 @@ sources:
     url: "https://expeed.com.au/articles/custom-software-cost-australia-2026"
     publisher: "Expeed Software"
 related:
+  - title: "How do I connect my software to the PPSR, and what does it cost?"
+    href: "/guides/ppsr-search-integration-software"
   - title: "Mechanic and auto repair workshop software"
     href: "/solutions/mechanic-workshop-software"
   - title: "How much does API integration cost in Australia?"

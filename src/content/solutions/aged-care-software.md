@@ -57,6 +57,8 @@ sources:
     url: "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-b-key-concepts"
     publisher: "Office of the Australian Information Commissioner"
 related:
+  - title: "How do I add Support at Home claiming to custom aged care software?"
+    href: "/guides/support-at-home-claiming-custom-software"
   - title: "NDIS provider software"
     href: "/solutions/ndis-provider-software"
   - title: "AI in healthcare"
