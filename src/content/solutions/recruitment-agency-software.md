@@ -57,6 +57,8 @@ sources:
     url: "https://www.fwc.gov.au/work-conditions/labour-hire-employees-protected-rates-pay/regulated-labour-hire-arrangement-orders"
     publisher: "Fair Work Commission"
 related:
+  - title: "Can VEVO checks be automated?"
+    href: "/guides/automate-vevo-visa-checks"
   - title: "Labour hire software"
     href: "/solutions/labour-hire-software"
   - title: "Privacy Act automated decision making rules"
