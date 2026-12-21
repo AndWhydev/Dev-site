@@ -6,11 +6,11 @@ description: "When an Australian wellness, fitness or mental health app is exclu
 eyebrow: "Australian regulation"
 category: australia
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-20
 summary: "Usually not. The TGA excludes consumer apps that measure things like movement, sleep or heart rate for general wellness, or coach healthier habits, as long as every feature stays away from serious conditions, diagnosis and treatment advice. One feature that looks for signs of fibrillation, manages diabetes or advises on medication makes it a medical device."
 method:
-  - "The exclusion conditions and worked examples come from the TGA's guidance on the general health or wellness software exclusion, its Excluded software index page, and its July 2024 document Excluded software: Interpretation of software exclusion criteria, all read on 18 December 2026."
-  - "Mental health rules come from the TGA's April 2022 fact sheet Digital mental health: Software based medical devices and its About the exclusion review page, read on 18 December 2026. The review page said a consultation paper would be released in 2026; we could not confirm from that page whether it has been."
+  - "The exclusion conditions and worked examples come from the TGA's guidance on the general health or wellness software exclusion, its guidance on the behavioural change or coaching software exclusion and its Excluded software index page (the guidance pages were published 16 March 2026), read on 18 and 20 December 2026."
+  - "Mental health rules come from the TGA's guidance on the digital mental health tool conditional exclusion (published 16 March 2026), its digital mental health tools page, its About the exclusion review page and its consultation page on the exclusion, read on 18 and 20 December 2026."
   - "The medical device definition, compliance priorities and AI chatbot position come from the TGA presentation Software and AI: compliance and reforms (uploaded July 2026) and Clayton Utz's article of 24 July 2026, read on 18 December 2026."
   - "Fees come from the TGA's Fees and charges summary from 1 July 2026 (version 1.0), read on 18 December 2026, in AUD. The worked example is hypothetical and covers TGA fees only, not consultants, testing or the quality system itself."
   - "We are a software development company, not a regulatory consultant or TGA sponsor. This page explains how the published rules shape a build; confirm your product's status with a regulatory adviser or the TGA."
@@ -26,7 +26,7 @@ faqs:
   - q: "Is a period or fertility tracking app a medical device?"
     a: "It depends on the claim. The TGA's definition includes software intended to control or support conception, so an app marketed for contraception or to help users conceive meets the definition of a medical device. A cycle log presented only for general wellness, with no conception claims, is a different product. Get regulatory advice before you write the marketing copy."
   - q: "Is the TGA changing the rules for wellness and mental health apps?"
-    a: "It is reviewing them. The TGA's 2024 software and AI review led to further work on the Excluded Goods Determination, and its review of the digital mental health tool exclusion found the criteria may no longer be fit for purpose. The TGA said a consultation paper would be released in 2026. Check its consultations page before you launch a mental health feature."
+    a: "It is reviewing them. The TGA's 2024 software and AI review led to further work on the Excluded Goods Determination, and its review of the digital mental health tool exclusion found the criteria may no longer be fit for purpose. The TGA then consulted on whether to keep, remove or modify that exclusion, with submissions open until 20 December 2026. Check its consultations page for the outcome before you launch a mental health feature."
 sources:
   - title: "Understanding the general health or wellness software exclusion"
     url: "https://www.tga.gov.au/resources/guidance/understanding-general-health-or-wellness-software-exclusion"
@@ -34,11 +34,17 @@ sources:
   - title: "Excluded software"
     url: "https://www.tga.gov.au/resources/resource/guidance/excluded-software"
     publisher: "Therapeutic Goods Administration"
-  - title: "Excluded software: Interpretation of software exclusion criteria (July 2024)"
-    url: "https://tga.gov.au/sites/default/files/2024-07/excluded-software.pdf"
+  - title: "Understanding the behavioural change or coaching software exclusion"
+    url: "https://www.tga.gov.au/resources/guidance/understanding-behavioural-change-or-coaching-software-exclusion"
     publisher: "Therapeutic Goods Administration"
-  - title: "Digital mental health: Software based medical devices (fact sheet, April 2022)"
-    url: "https://www.tga.gov.au/sites/default/files/digital-mental-health-software-based-medical-devices.pdf"
+  - title: "Understanding the digital mental health tool software conditional exclusion"
+    url: "https://www.tga.gov.au/resources/guidance/understanding-digital-mental-health-tool-software-conditional-exclusion"
+    publisher: "Therapeutic Goods Administration"
+  - title: "Digital mental health tools (DMHTs)"
+    url: "https://www.tga.gov.au/node/545968"
+    publisher: "Therapeutic Goods Administration"
+  - title: "Consultation: Reviewing the exclusion for certain digital mental health tools"
+    url: "https://www.tga.gov.au/node/600138"
     publisher: "Therapeutic Goods Administration"
   - title: "About the exclusion review"
     url: "https://www.tga.gov.au/node/599859"
@@ -90,7 +96,7 @@ Here is how common wellness and fitness features line up against the TGA's publi
 
 ## What makes an app a medical device?
 
-**Its intended purpose, not its technology.** The TGA's 2026 software and AI presentation says the manufacturer's intended purpose is critical. Its digital mental health fact sheet lists the purposes that generally make software a medical device:
+**Its intended purpose, not its technology.** The TGA's 2026 software and AI presentation says the manufacturer's intended purpose is critical. The medical device definition in section 41BD of the Therapeutic Goods Act 1989 lists the purposes that make software a medical device:
 
 1. Diagnosis, prevention, monitoring, prediction, prognosis or treatment of a disease, injury or disability.
 2. Alleviation of or compensation for an injury or disability.
@@ -113,7 +119,7 @@ The same article warns that "feature creep can quickly become 'regulatory creep'
 | 14D Patient reported outcome measures | Digitised questionnaires and surveys, including automated scoring shown to the user | Further analysis or prediction, or anything that diagnoses, screens, monitors, predicts or treats |
 | Digital mental health tools | Tools for managing mental health that follow established clinical practice guidelines | Guidelines that are not referenced and viewable in the tool, or treatments still in trials |
 
-The interpretation document also says that where products make claims about chronic disease associated with lifestyle, they are not excluded. "Helps you lose weight" is coaching; "reverses type 2 diabetes" is a disease claim.
+The TGA's wellness guidance also says the exclusion stops applying once software makes claims about a serious disease, condition, ailment or defect, or is intended for use in clinical practice. "Helps you lose weight" is coaching; "reverses type 2 diabetes" is a claim about a serious disease.
 
 ### Is the condition serious? A five point check
 
@@ -129,19 +135,19 @@ If any box stays unticked, treat the condition as serious. The TGA gives diabete
 
 ### Does sharing data with a GP or physio change it?
 
-**Sharing alone does not, but clinical use does.** The interpretation document says an app stays excluded if users share their data with a health provider who does not use it for diagnosis or treatment. If a provider uses the output to diagnose or treat, or prescribes the app to a patient in a clinic, hospital or other formal clinical setting, it is no longer excluded. A clinic that wants its own patient app should read our [physio exercise app guide](/guides/build-own-physio-exercise-app-or-physitrack) with this line in mind.
+**Sharing alone does not, but clinical use does.** The TGA's wellness guidance only excludes software that is not intended for clinical practice and is not used for diagnosis, prognosis or treatment decisions, so a user showing their data to a provider is not the issue. If a provider uses the output to diagnose or treat, or prescribes the app to a patient in a clinic, hospital or other formal clinical setting, it is no longer excluded. A clinic that wants its own patient app should read our [physio exercise app guide](/guides/build-own-physio-exercise-app-or-physitrack) with this line in mind.
 
 ## What about mental health apps?
 
-**Mental health apps can be excluded only if they follow established clinical practice guidelines and show those guidelines to the user inside the app.** The TGA's fact sheet lists apps that provide therapy, internet based services, symptom checkers and suicide prevention apps as digital mental health tools, and sets three conditions that must all be met:
+**Mental health apps can be excluded only if they follow established clinical practice guidelines and show those guidelines to the user inside the app.** The TGA's digital mental health tools page says these tools are generally regulated when they diagnose or screen for a mental health condition, monitor symptoms or treatment, or provide therapy such as cognitive behavioural therapy. Its exclusion guidance sets three conditions that must all be met:
 
 1. The software follows established clinical practice guidelines, meaning guidelines widely accepted for use in clinical practice in Australia, such as those published by health professional bodies.
 2. The guidelines are referenced, and the reference is displayed in the tool.
 3. The user can clearly view the guidelines.
 
-The fact sheet says a link in a user manual is not enough, a single published paper is not enough, and a treatment still in trials is not excluded. If the conditions are not all met, the tool is regulated.
+The guidance says links in a user manual are not enough, and software that is part of a novel treatment still undergoing clinical trials is not excluded. If the conditions are not all met, the tool is regulated.
 
-This exclusion is also the one most likely to change. The TGA's exclusion review found that only a small number of tools are supplied under it, that its criteria do not account for a tool's intended purpose, users, outputs or clinical claims, and that it may no longer be fit for purpose. The TGA's 2026 presentation reports that 62% of respondents said the exclusion is no longer appropriate. The TGA said a consultation paper would be released in 2026. Anyone building a mental health product now should design as if the exclusion could narrow.
+This exclusion is also the one most likely to change. The TGA's exclusion review found that only a small number of tools are supplied under it, that its criteria do not account for a tool's intended purpose, users, outputs or clinical claims, and that it may no longer be fit for purpose. The TGA's 2026 presentation reports that 62% of respondents said the exclusion is no longer appropriate. The TGA's consultation on keeping, removing or modifying the exclusion was open for submissions until 20 December 2026. Anyone building a mental health product now should design as if the exclusion could narrow.
 
 ## What does it cost if your app is a medical device?
 

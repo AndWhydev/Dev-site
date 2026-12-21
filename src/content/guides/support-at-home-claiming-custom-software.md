@@ -44,7 +44,7 @@ sources:
     url: "https://www.health.gov.au/node/53339"
     publisher: "Department of Health, Disability and Ageing"
   - title: "Support at Home provider training module 4: claiming and payment arrangements"
-    url: "https://www.health.gov.au/sites/default/files/2026-08/support-at-home-provider-training-module-4-claiming-and-payment-arrangements.pdf"
+    url: "https://www.health.gov.au/resources/publications/support-at-home-provider-training-module-4-claiming-and-payment-arrangements"
     publisher: "Department of Health, Disability and Ageing"
   - title: "Digital Transformation Tech Talk, 20 November 2025 (slides)"
     url: "https://www.health.gov.au/sites/default/files/2025-12/digital-transformation-tech-talk-20-november-2025-presentation-slides.pdf"

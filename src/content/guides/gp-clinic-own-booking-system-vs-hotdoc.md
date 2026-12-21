@@ -6,16 +6,16 @@ description: "Should an Australian GP clinic swap HotDoc or HealthEngine for its
 eyebrow: "Comparison"
 category: compare
 published: 2026-12-16
-updated: 2026-12-16
-summary: "Usually not. HotDoc lists $81 per doctor a month ex GST with reminder and recall SMS included, so a six GP clinic pays about $6,700 a year. Your own system costs tens of thousands to build, pays for its own SMS, and needs partner approval to write appointments into Best Practice. Build around the booking product instead."
+updated: 2026-12-20
+summary: "Usually not. HotDoc charges a flat monthly rate per active practitioner with reminder and recall SMS included; its last published rate was $81 per doctor and its help pages give a $192 minimum. Your own system costs tens of thousands to build, pays for its own SMS, and needs Best Practice partner approval. Build around the booking product instead."
 method:
-  - "HotDoc prices come from its practice pricing page and its support articles on minimum monthly fees and practitioner billing, read on 16 December 2026. The pricing page lists a $162 minimum while two support articles updated on 16 September 2026 say $192, so this page shows both."
+  - "HotDoc prices come from its practice pricing page, read on 16 December 2026, and its support articles on minimum monthly fees and practitioner billing. The pricing page listed $81 per doctor and a $162 minimum, but HotDoc had taken it down by 20 December 2026; its GP page now says only that it charges a flat rate per practitioner. Two support articles updated on 16 September 2026, still live on 20 December 2026, say the minimum is $192. Treat $81 as the last published rate and ask HotDoc for a current quote."
   - "The $2.45 platform fee comes from Medical Republic's report of 28 August 2026, which quotes HotDoc's notice and a HotDoc spokesperson. Practice counts come from Medical Republic's 11 September 2026 feature, which cites company figures. HealthEngine's terms come from its practice homepage, read on 16 December 2026; it publishes no prices."
-  - "Integration rules come from Best Practice's Partner Network, Approving third party integration and Setup third party integrations knowledge base pages, MedicalDirector's HotDoc marketplace page and its 2021 HealthEngine integration release, and HotDoc's Best Practice setup article, all read on 16 December 2026."
+  - "Integration rules come from Best Practice's Partner Network, Approve third party integrations and Setup third party integrations knowledge base pages (the Bp Premier Orchid versions, checked on 20 December 2026), MedicalDirector's HotDoc marketplace page and its 2021 HealthEngine integration release, and HotDoc's Best Practice setup article, all read on 16 December 2026."
   - "SMS prices come from ClickSend's Australian pricing page, read on 16 December 2026 (AUD, excluding GST). Build ranges come from our booking system cost guide: indicative Australian market ranges, AUD, ex GST, not quotes. Both worked examples are hypothetical."
 faqs:
   - q: "How much does HotDoc cost a GP clinic?"
-    a: "HotDoc's pricing page lists $81 per doctor a month and $35 per allied health practitioner a month, ex GST, with nurses, treatment rooms and admin free and no new patient fees. It charges only for practitioners active on Online Bookings, Reminders or Recalls in the billing month. Its support articles, updated September 2026, describe a $192 minimum monthly fee per database; the pricing page shows $162, so confirm the current figure."
+    a: "HotDoc's pricing page listed $81 per doctor a month and $35 per allied health practitioner a month, ex GST, when we read it on 16 December 2026, with nurses, treatment rooms and admin free and no new patient fees. HotDoc has since taken that page down and no longer publishes the rate. It charges only for practitioners active on Online Bookings, Reminders or Recalls in the billing month. Its support articles, updated September 2026, describe a $192 minimum monthly fee per database, against $162 on the old pricing page, so ask for a written quote."
   - q: "How much does HealthEngine charge practices?"
     a: "HealthEngine does not publish practice prices. Its practice site invites you to book a demo and says there is no lock in contract. Ask for a written quote that covers bookings, reminders, recalls, forms, any AI receptionist and any payment fees, so you can compare it line by line with HotDoc and with a build."
   - q: "What is HotDoc's $2.45 platform fee?"
@@ -27,8 +27,8 @@ faqs:
   - q: "Is there a booking option between HotDoc and a full custom build?"
     a: "Yes. You can keep a booking product as the engine and build a branded front end or patient app on its API, if it offers one, or build recall and reporting tools that feed bookings into it. That keeps the vendor's Best Practice or MedicalDirector integration and its included SMS, and costs a fraction of replacing it."
 sources:
-  - title: "HotDoc for practices: pricing"
-    url: "https://practices.hotdoc.com.au/?p=22305"
+  - title: "HotDoc for general practice"
+    url: "https://practices.hotdoc.com.au/general-practice/"
     publisher: "HotDoc"
   - title: "Will I be charged the minimum monthly fee for all practices if we share a database?"
     url: "https://support.hotdoc.com.au/hc/en-gb/articles/10667243847065-Will-I-be-charged-the-minimum-monthly-fee-for-all-practices-if-we-share-a-database"
@@ -55,10 +55,10 @@ sources:
     url: "https://www1.racgp.org.au/newsgp/professional/federal-court-orders-healthengine-to-pay-2-9m-for"
     publisher: "RACGP newsGP"
   - title: "Best Practice Software Partner Network"
-    url: "https://kb.bpsoftware.net/au/bppremier/jade/Content/Management/PartnerNetwork.htm"
+    url: "https://kb.bpsoftware.net/bppremier/orchid/Management/PartnerNetwork.htm"
     publisher: "Best Practice Software"
-  - title: "Approving third party integration"
-    url: "https://kb.bpsoftware.net/au/bppremier/jade/Content/ThirdPartyInterfaces/DatabaseIntegration/ApproveThirdPartyIntegration.htm"
+  - title: "Approve third party integrations"
+    url: "https://kb.bpsoftware.net/bppremier/Orchid/Integrations/DatabaseIntegration/ApproveThirdPartyIntegration.htm"
     publisher: "Best Practice Software"
   - title: "Setup third party integrations"
     url: "https://kb.bpsoftware.net/bppremier/Spectra/Integrations/DatabaseIntegration/SetupThirdPartyIntegration.htm"
@@ -107,15 +107,15 @@ Two numbers explain why the booking products are hard to beat. Medical Republic 
 
 ## What do HotDoc and HealthEngine actually charge?
 
-**HotDoc publishes a flat rate per practitioner with no new patient fees; HealthEngine publishes no prices.** What each vendor's own pages said when we read them on 16 December 2026:
+**HotDoc charges a flat rate per practitioner with no new patient fees, but has stopped publishing the rate; HealthEngine publishes no prices.** What each vendor's own pages said when we read them on 16 December 2026, with HotDoc's later changes noted:
 
 | Item | HotDoc | HealthEngine |
 |---|---|---|
-| Doctors | $81 per doctor a month, ex GST | Not published; book a demo |
+| Doctors | $81 per doctor a month, ex GST (last published rate; pricing page taken down by 20 December 2026) | Not published; book a demo |
 | Allied health | $35 per practitioner a month | Not published |
 | Nurses, treatment rooms, admin | Free | Not published |
 | New patients | No new patient fees | Not published |
-| Minimum | $162 a month on the pricing page; $192 per database in support articles updated September 2026 | Not published |
+| Minimum | $192 per database in support articles updated September 2026; the old pricing page showed $162 | Not published |
 | MedicalDirector Helix practices | $199 a month, unlimited practitioners | Not published |
 | SMS | Unlimited for Reminders, Recalls and Forms; Broadcast at $0.04 per SMS | Not published |
 | Contract | No lock in contract, cancel any time | No lock in contract |
@@ -135,10 +135,11 @@ SMS is the line clinics forget. HotDoc includes reminder and recall SMS. A syste
 
 **Hypothetical figures, to show the shape of the comparison.** Six GPs and two allied health practitioners, all active on bookings and reminders. Each GP sees 20 patients a day on 20 days a month.
 
-HotDoc, at its listed rates:
+HotDoc, at its last published rates:
 
 - 6 × $81 = $486, plus 2 × $35 = $70, so $556 a month ex GST.
 - $556 × 12 = $6,672 a year. Over three years, $6,672 × 3 = $20,016.
+- If HotDoc now charges more, say a hypothetical $96 per doctor (half its $192 minimum), the month is 6 × $96 + 2 × $35 = $576 + $70 = $646, and three years is $646 × 36 = $23,256.
 
 Your own system, at a hypothetical $40,000 build:
 
@@ -146,16 +147,17 @@ Your own system, at a hypothetical $40,000 build:
 - Maintenance from year two at 15%: $40,000 × 0.15 = $6,000 a year.
 - Three years: $40,000 + (2 × $6,000) + (3 × $2,073.60) = $40,000 + $12,000 + $6,220.80 = $58,220.80.
 
-That is nearly three times the subscription, and it still assumes Best Practice will let your system write into the appointment book, which the next section explains is not a given.
+That is about two and a half to three times the subscription, depending on HotDoc's current rate, and it still assumes Best Practice will let your system write into the appointment book, which the next section explains is not a given.
 
 ### Worked example: a five clinic group with 40 GPs
 
 **Hypothetical figures.** Same pattern of 20 patients a day on 20 days a month.
 
-HotDoc, at its listed doctor rate:
+HotDoc, at its last published doctor rate:
 
 - 40 × $81 = $3,240 a month, or $3,240 × 12 = $38,880 a year.
 - Three years: $38,880 × 3 = $116,640.
+- At a hypothetical $96 per doctor: 40 × $96 = $3,840 a month, and $3,840 × 36 = $138,240 over three years.
 
 Your own system, at a hypothetical $90,000 build, the top of the multi location band:
 

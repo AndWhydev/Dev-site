@@ -6,7 +6,7 @@ description: "How custom practice software claims Medicare, DVA and health funds
 eyebrow: "Integration guide"
 category: australia
 published: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-21
 summary: "Usually through a claiming partner, not Services Australia directly. Tyro Health and HICAPS already handle Medicare and private health fund claims, so custom software can pass claims to them. Connecting straight to Medicare's web services means registering as a developer, building to its specifications and passing integration testing for a Notice of Integration."
 method:
   - "Services Australia steps come from its software developer, HI Service, web services, online claiming and Medicare Easyclaim pages, read on 10 December 2026. Where an older Services Australia page conflicts with a newer one, this page follows the newer one and says so."
@@ -47,7 +47,10 @@ sources:
     url: "https://www.servicesaustralia.gov.au/software-vendors-for-medicare-easyclaim"
     publisher: "Services Australia"
   - title: "Integrated Private Health Fund claiming"
-    url: "https://docs.integrated-eftpos.tyro.com/integrated-eftpos/iclient/implementation-guide/healthpoint-claiming/health-fund-claiming"
+    url: "https://docs.integrated-eftpos.tyro.com/integrated-eftpos/iclient/implementation-guide/healthpoint-claiming/integratedprivatehealthfundclaiming"
+    publisher: "Tyro"
+  - title: "HealthPoint reports and reconciliation"
+    url: "https://docs.integrated-eftpos.tyro.com/integrated-eftpos/iclient/implementation-guide/healthpoint-claiming/reportsandreconciliation"
     publisher: "Tyro"
   - title: "Integrated Medicare Easyclaim"
     url: "https://docs.integrated-eftpos.tyro.com/integrated-eftpos/iclient/implementation-guide/medicare-easyclaim"
@@ -55,8 +58,8 @@ sources:
   - title: "Medicare Easyclaim Integration"
     url: "https://docs.integrated-eftpos.tyro.com/integrated-eftpos/iclient/implementation-guide/medicare-easyclaim/medicare-easyclaim-integration"
     publisher: "Tyro"
-  - title: "Certification Criteria iClient Health"
-    url: "https://docs.integrated-eftpos.tyro.com/eb814d740cea6482fb4807436d99da4c/Certification_Criteria_iClient_Health.pdf"
+  - title: "Integrated Medicare Easyclaim (links Tyro's iClient Health certification criteria)"
+    url: "https://docs.integrated-eftpos.tyro.com/integrated-eftpos/iclient/implementation-guide/medicare-easyclaim"
     publisher: "Tyro"
   - title: "Integrate with Practice Management Software"
     url: "https://www.hicaps.com.au/products/practice-management-system-interface"
@@ -136,7 +139,7 @@ Older guides talk about adaptors and PKI site certificates. Services Australia's
 - **Claim limits:** a HealthPoint claim takes at most 16 items, each with a service date, item code, amount in cents and patient ID.
 - **Item numbers come from you:** Tyro says item numbers must come from the practice software, change over time and differ by fund.
 - **Cancellations are same day only,** and need the same payload as the original claim.
-- **Settlement is next business day:** HealthPoint issues one settlement the following business day, and HCF settles separately.
+- **Settlement runs through HealthPoint:** approved claims are paid in HealthPoint's settlement and appear in its payments reconciliation report, except HCF, which HealthPoint treats as non consolidated and settles separately.
 - **Approved doesn't always mean paid:** for a fully paid Easyclaim, Tyro says an approved response only means the claim was submitted, so your software must read Medicare's acceptance type.
 - **Bulk bill claims aren't assessed in real time,** and must be reconciled. Bulk Bill Integrated Reporting needs Medicare certification, which Tyro says is separate from Tyro's.
 - **Certification has compulsory features:** Tyro's iClient Health criteria list integrated purchases, refunds, claim cancellation, multi merchant support for several providers, a Tyro settings page and terminal pairing as compulsory.
