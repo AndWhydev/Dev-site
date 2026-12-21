@@ -6,7 +6,7 @@ description: "What Woolworths, Coles and ALDI expect from suppliers: barcodes, S
 eyebrow: "Integration guide"
 category: australia
 published: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-21
 summary: "Plan on it, but you don't have to build it. GS1 Australia lists barcodes and SSCC pallet labels as mandatory for Woolworths and Coles, and EDI despatch advices as preferred. Small suppliers can trade EDI through a web portal from $99 a month; suppliers with volume connect EDI to their ERP through a provider."
 method:
   - "Retailer requirements come from GS1 Australia's retailer requirements table, read on 11 December 2026. GS1 says it is a guide and to check with each retailer, so this page does the same."
@@ -18,7 +18,7 @@ faqs:
   - q: "Is EDI mandatory for Woolworths and Coles suppliers?"
     a: "GS1 Australia's retailer table, checked on 11 December 2026, lists EDI despatch advices as preferred for Woolworths, Coles, Metcash and Drakes, while consumer barcodes, carton barcodes and SSCC pallet labels are mandatory. Each retailer sets its own rules in its trading terms and supplier portal, so confirm with your category manager before your first order."
   - q: "What is the cheapest way to start EDI with a supermarket?"
-    a: "A web EDI portal, sometimes called webforms. You receive orders in a browser and send back order responses, despatch advices and invoices without connecting your own systems. MessageXchange, for example, lists its webforms from $99 a month for the first retailer and from $49 a month for each extra trading partner. The catch is rekeying: someone still types each order into your accounting or inventory system."
+    a: "A web EDI portal, sometimes called webforms. You receive orders in a browser and send back order responses, despatch advices and invoices without connecting your own systems. MessageXchange, for example, lists its webforms from $99 a month; ask what each extra retailer adds. The catch is rekeying: someone still types each order into your accounting or inventory system."
   - q: "Does Coles use SAP Ariba for suppliers?"
     a: "For goods not for resale, such as services and store supplies, yes. Coles' information pack for those suppliers, dated December 2019, says Coles will only transact with them through the Ariba Network and offers a Standard account at no fee. That pack lists goods for resale as out of scope, so grocery and merchandise suppliers follow Coles' retail EDI requirements instead."
   - q: "How long does Woolworths EDI testing take?"
@@ -44,7 +44,7 @@ sources:
     url: "https://home.messagexchange.com/retailers/aldi-edi/"
     publisher: "MessageXchange"
   - title: "EDI webforms"
-    url: "https://home.messagexchange.com/products/edi-webforms"
+    url: "https://home.messagexchange.com/products/electronic-data-interchange-edi/edi-webforms/"
     publisher: "MessageXchange"
   - title: "EDI for suppliers"
     url: "https://home.messagexchange.com/industries/suppliers/"
@@ -112,7 +112,7 @@ Coles has a second channel that often confuses new suppliers. Its information pa
 
 | Option | How it works | Cost at the time of writing | Best for |
 |---|---|---|---|
-| Web EDI portal (webforms) | Orders arrive in a browser; you send back responses, ASNs and invoices, and print SSCC labels on an office laser printer | MessageXchange lists from $99 a month for the first retailer, and from $49 a month for each extra trading partner (no currency or GST basis stated) | A new supplier with a handful of orders a week |
+| Web EDI portal (webforms) | Orders arrive in a browser; you send back responses, ASNs and invoices, and print SSCC labels on an office laser printer | MessageXchange lists from $99 a month (no currency or GST basis stated); ask what each extra retailer adds | A new supplier with a handful of orders a week |
 | EDI through your inventory platform | The platform passes documents to an EDI partner | Cin7's pricing page lists EDI connections as via API and partner solutions on every plan; its plans start at $349 USD a month, with EDI partner fees on top | Suppliers already on Cin7 or a similar platform with a supported partner |
 | Integrated EDI through a provider gateway | The provider exchanges messages directly with your ERP or accounting system | Quoted by the provider; the MessageXchange pages we read show no gateway price | Suppliers with steady volume or several retailers |
 | Custom integration between the provider and your ERP | Code maps orders, despatch and invoices between the provider's files and your system | Usually our two way integration range of $16k to $60k (AUD, ex GST), plus about 15 to 20% a year to maintain | An ERP the provider doesn't connect to, or rules a standard connector can't hold |
@@ -125,10 +125,10 @@ Capterra's 2026 review of EDI pricing says vendors charge either a subscription 
 
 | | 40 orders a month | 400 orders a month |
 |---|---|---|
-| Web EDI fees, two retailers | $99 + $49 = $148 a month, × 12 = $1,776 a year | $1,776 a year (list price; check volume limits) |
+| Web EDI fees, two retailers (assumes $99 a month for each) | $99 × 2 = $198 a month, × 12 = $2,376 a year | $2,376 a year (check volume limits) |
 | Rekeying time | 40 × 10 = 400 minutes = 6.67 hours a month, × 12 = 80 hours a year | 400 × 10 = 4,000 minutes = 66.67 hours a month, × 12 = 800 hours a year |
 | Rekeying cost at $45 an hour | 80 × $45 = $3,600 a year | 800 × $45 = $36,000 a year |
-| Total a year | $1,776 + $3,600 = $5,376 | $1,776 + $36,000 = $37,776 |
+| Total a year | $2,376 + $3,600 = $5,976 | $2,376 + $36,000 = $38,376 |
 
 At 40 orders a month, a $16k to $60k integration would take years to repay, so web EDI is the sensible choice. At 400 orders a month, the rekeying alone costs $36,000 a year: $16,000 ÷ $36,000 = 0.44 of a year, and $60,000 ÷ $36,000 = 1.67 years. So a build in that range repays in roughly 5 to 20 months, before gateway fees, maintenance and the time still spent on exceptions. The point is the shape, not the numbers: rekeying grows with every order, while an integration is mostly a one off cost.
 
