@@ -11,7 +11,7 @@ export const BRAND = {
   abn: '32 698 684 105',
   /** Other names people use for us (schema alternateName). */
   alternateNames: ['AW Labs', 'All Webbed Labs'],
-  email: 'admin@awlabs.com.au',
+  email: 'andy@awlabs.com.au',
   phone: {
     display: '1800 714 148',
     tel: '1800714148',
