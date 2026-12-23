@@ -31,7 +31,7 @@ export const GET: APIRoute = async () => {
     '- What we are: a Sydney software and AI development company',
     '- Address: 1 Ramsay Rd, Five Dock NSW 2046, Australia',
     '- Phone: 1800 714 148',
-    '- Email: admin@awlabs.com.au',
+    '- Email: andy@awlabs.com.au',
     `- Hours: ${HOURS_LINE}`,
     `- Reviews: ${REVIEWS_LINE}`,
     '- Sister company: All Webbed Up, a separate websites and marketing company',
@@ -76,7 +76,7 @@ export const GET: APIRoute = async () => {
     `- Our showcase: ${site}/case-studies`,
     '',
     '## Contact',
-    `Book a Development Consult at ${site}/contact, email admin@awlabs.com.au or call 1800 714 148. ${HOURS_LINE}`,
+    `Book a Development Consult at ${site}/contact, email andy@awlabs.com.au or call 1800 714 148. ${HOURS_LINE}`,
     '',
   ].join('\n');
 

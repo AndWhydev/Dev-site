@@ -474,12 +474,12 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     ].filter((l) => l !== null).join('\n');
 
     // Web3Forms access keys are public by design (they only allow sending to
-    // the inbox registered against the key, admin@awlabs.com.au).
+    // the inbox registered against the key, andy@awlabs.com.au).
     const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '1fb248ed-c46d-4ba0-bdb6-6b18cbb7e07c';
     if (!key) {
       // No form backend configured: hand off to the visitor's mail client
       // rather than failing silently.
-      window.location.href = `mailto:admin@awlabs.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:andy@awlabs.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       resetButton();
       return;
     }
@@ -514,7 +514,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
       }
     } catch {
       // Keep what they typed and give them a one tap fallback.
-      const mail = `mailto:admin@awlabs.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mail = `mailto:andy@awlabs.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       showError(`Sorry, your message didn't send. Please try again, <a href="${mail}">email it to us instead</a>, or call <a href="tel:1800714148">1800 714 148</a>.`);
       resetButton();
     }
