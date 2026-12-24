@@ -57,6 +57,8 @@ related:
     href: "/guides/software-developer-rates-australia"
   - title: "Software maintenance cost"
     href: "/guides/software-maintenance-cost"
+  - title: "How much does a Salesforce integration cost in Australia?"
+    href: "/guides/salesforce-integration-cost"
 service:
   title: "API development and integration"
   href: "/services/api-development"

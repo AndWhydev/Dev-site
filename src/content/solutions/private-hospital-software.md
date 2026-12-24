@@ -51,6 +51,8 @@ sources:
     url: "https://www.conducthq.com/journal/how-much-does-software-development-cost-in-australia/"
     publisher: "Conduct"
 related:
+  - title: "Can our software check Ahpra registration automatically?"
+    href: "/guides/ahpra-registration-checks-software"
   - title: "AI in healthcare: privacy, TGA rules and My Health Record"
     href: "/solutions/ai-in-healthcare"
   - title: "Specialist medical practice software"
