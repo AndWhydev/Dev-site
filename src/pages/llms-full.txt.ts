@@ -42,7 +42,7 @@ export const GET: APIRoute = async () => {
     'SMBs and enterprise across Australia: growing businesses that need custom software or AI, and larger organisations that need platforms, integrations and AI systems built to their standards. Meetings in person in Sydney or on Zoom; delivery is remote first.',
     '',
     '## How an engagement runs',
-    '1. Development Consult: a 15 minute phone call (or a Zoom with Andy) to understand what you need.',
+    '1. Development Consult: a 15 minute phone call with our team to understand what you need.',
     '2. Discovery Audit: a paid step, with the fee credited in full against the build. A written audit of scope, risks, build order and the case for building it.',
     '3. Schedule of Work: one fixed price for an agreed scope, with three options: The Minimum, The Recommended and The Complete.',
     '4. Build: updates every Tuesday and Friday, Sydney time, with access to test the latest work.',

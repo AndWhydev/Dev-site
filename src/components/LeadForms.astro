@@ -12,26 +12,21 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
 <!-- Booking -->
 <div class="form-card booking-card" id="book">
   <h2>Book a Time</h2>
-  <p class="form-sub">Pick whichever suits you. The calendar opens in a new tab, with times in your local time zone.</p>
+  <p class="form-sub">The calendar opens in a new tab, with times in your local time zone.</p>
   <div class="booking-options">
     <a class="booking-option" href="https://links.awlabs.com.au/widget/bookings/discovery-call-awu" target="_blank" rel="noopener">
       <span class="booking-option-title">Phone call</span>
-      <span class="booking-option-note">A 15 minute Development Consult by phone. We'll ring you at the time you choose.</span>
-      <span class="booking-option-cta">Choose a time <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></span>
-    </a>
-    <a class="booking-option" href="https://links.awlabs.com.au/widget/bookings/dam-call-awlabs" target="_blank" rel="noopener">
-      <span class="booking-option-title">Zoom with Andy</span>
-      <span class="booking-option-note">A Zoom meeting with Andy, about an hour. The link is in your confirmation email.</span>
+      <span class="booking-option-note">A 15 minute Development Consult by phone with our team. We'll ring you at the time you choose.</span>
       <span class="booking-option-cta">Choose a time <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></span>
     </a>
   </div>
   <div class="after-book">
     <h3>What happens after you book</h3>
     <ol>
-      <li>You get a confirmation email with your time. For Zoom, the meeting link is in it.</li>
-      <li>At that time we ring you, or Andy meets you on Zoom.</li>
+      <li>You get a confirmation email with your time.</li>
+      <li>At that time we ring you.</li>
       <li>We talk through what you want to build and tell you honestly whether we are the right fit.</li>
-      <li>If we are, we explain the next step, the Discovery Audit, and send you the details in writing.</li>
+      <li>If we are, we book you a Zoom with Andy and explain the next step, the Discovery Audit, in writing.</li>
     </ol>
     <p>Need to move your time? Reply to your confirmation email or call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>.</p>
   </div>
@@ -301,7 +296,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
 
   /* Booking */
   .booking-card { margin-bottom: 1.5rem; scroll-margin-top: 96px; }
-  .booking-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .booking-options { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 0.5rem; }
   .booking-option {
     display: flex; flex-direction: column; gap: 0.5rem;
     padding: 1.25rem; border: 1px solid #1e2d28; border-radius: 12px;
@@ -456,10 +451,15 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
           email: v('email'),
           phone: auPhone(v('phone')) ?? v('phone'),
           budget: v('budget'),
-          message: v('message'),
-          nda_requested: fd.get('nda') ? 'yes' : 'no',
-          interest,
-          page: window.location.pathname,
+          // GHL maps 15 keys (workflow #1.2); the NDA request, chosen package
+          // and form page go in the message so nothing is lost.
+          message: [
+            interest ? `Interested in: ${interest}` : null,
+            fd.get('nda') ? 'NDA requested before discussing details' : null,
+            `Sent from: ${window.location.pathname}`,
+            '',
+            v('message'),
+          ].filter((l) => l !== null).join('\n'),
           how_did_you_find_us: v('found'),
           ai_question: aiQuestion,
           ...leadFields(ft),
