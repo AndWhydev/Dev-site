@@ -1,21 +1,49 @@
 /**
  * First-touch attribution. On a visitor's first page view we store where they
- * came from (UTMs, referrer host, landing page) in localStorage, and every
- * form submission and booking link carries it to GoHighLevel as
- * lead_source, lead_referrer and lead_landing_page.
+ * came from (UTMs, referrer host, ad click IDs, landing page) in localStorage,
+ * and every form submission and booking link carries it to GoHighLevel as
+ * lead_source, lead_referrer and lead_landing_page (plus gclid for Google Ads).
+ *
+ * lead_source is one channel: AI, Google Ads, Meta, SEO, Google Business
+ * Profile, LinkedIn, Email, Referral, the utm_source, or Direct. It is worked
+ * out when read, so visitors stored before a rule changed still get the
+ * current label.
  */
 
 const KEY = 'awl_first_touch';
 
-/** Referrer hosts counted as AI assistants. */
+/** Referrer hosts (and utm_source values) counted as AI assistants. */
 const AI_HOSTS = [
   'chatgpt.com',
   'chat.openai.com',
+  'openai.com',
   'perplexity.ai',
   'gemini.google.com',
   'copilot.microsoft.com',
+  'copilot.cloud.microsoft',
+  'copilot.com',
   'claude.ai',
+  'chat.deepseek.com',
+  'grok.com',
+  'meta.ai',
+  'chat.mistral.ai',
+  'you.com',
+  'poe.com',
 ];
+
+/** Referrer hosts counted as search engines (organic search, so SEO). */
+const SEARCH_HOSTS = [
+  'bing.com',
+  'duckduckgo.com',
+  'search.yahoo.com',
+  'ecosia.org',
+  'search.brave.com',
+  'yandex.com',
+  'baidu.com',
+];
+
+const META_HOSTS = ['facebook.com', 'instagram.com', 'messenger.com', 'threads.net', 'threads.com'];
+const META_UTM = ['facebook', 'fb', 'instagram', 'ig', 'meta', 'an', 'msg', 'threads'];
 
 export interface FirstTouch {
   utm_source: string;
@@ -25,14 +53,42 @@ export interface FirstTouch {
   referrer: string;
   /** Path (and non-UTM query) of the first page viewed. */
   landing_page: string;
-  /** Summary: 'AI', 'Google Ads', the utm_source, the referrer host, or 'Direct'. */
+  /** Google Ads click ID (gclid, or gbraid/wbraid on iOS), '' when none. */
+  gclid?: string;
+  /** True when the first visit carried a Meta click ID (fbclid). */
+  fbclid?: boolean;
+  /** The channel, see the file comment. Recomputed by getFirstTouch. */
   source: string;
   /** ISO time of the first visit. */
   first_seen: string;
 }
 
-const isAi = (host: string) =>
-  AI_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+const matches = (host: string, list: string[]) =>
+  list.some((h) => host === h || host.endsWith(`.${h}`));
+
+const isGoogleSearch = (host: string) =>
+  /^(www\.)?google\.[a-z.]+$/.test(host) || host === 'news.google.com';
+
+/** The channel for a stored first touch. Order matters: first match wins. */
+export function classify(ft: Omit<FirstTouch, 'source'> & { source?: string }): string {
+  const ref = ft.referrer.toLowerCase();
+  const src = ft.utm_source.toLowerCase().replace(/^www\./, '');
+  const med = ft.utm_medium.toLowerCase();
+  const camp = ft.utm_campaign.toLowerCase();
+  // Stored before click IDs were kept: the old summary said 'Google Ads'.
+  const hadGclid = !!ft.gclid || ft.source === 'Google Ads';
+
+  if (matches(ref, AI_HOSTS) || matches(src, AI_HOSTS) || ['chatgpt', 'perplexity', 'copilot', 'gemini', 'claude'].includes(src)) return 'AI';
+  if (hadGclid || (src === 'google' && /cpc|ppc|paid/.test(med))) return 'Google Ads';
+  if (src === 'gbp' || camp === 'gbp' || /business.?profile|gmb/.test(camp)) return 'Google Business Profile';
+  if (META_UTM.includes(src) || ft.fbclid || matches(ref, META_HOSTS)) return 'Meta';
+  if (src === 'linkedin' || matches(ref, ['linkedin.com', 'lnkd.in'])) return 'LinkedIn';
+  if (med === 'email' || src === 'newsletter') return 'Email';
+  if (isGoogleSearch(ref) || matches(ref, SEARCH_HOSTS) || (med === 'organic' && src)) return 'SEO';
+  if (src) return ft.utm_source;
+  if (ref) return 'Referral';
+  return 'Direct';
+}
 
 function capture(): FirstTouch {
   const params = new URLSearchParams(location.search);
@@ -41,27 +97,22 @@ function capture(): FirstTouch {
     const r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
     if (r && r !== location.hostname.replace(/^www\./, '')) referrer = r;
   } catch {}
-  const utm_source = params.get('utm_source') ?? '';
-  // ChatGPT and others also tag links with utm_source=chatgpt.com.
-  const source = isAi(referrer) || isAi(utm_source.replace(/^www\./, ''))
-    ? 'AI'
-    : params.has('gclid') || params.has('gbraid') || params.has('wbraid')
-      ? 'Google Ads'
-      : utm_source || referrer || 'Direct';
 
   const landing = new URLSearchParams(params);
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach((k) => landing.delete(k));
   const qs = landing.toString();
 
-  return {
-    utm_source,
+  const ft = {
+    utm_source: params.get('utm_source') ?? '',
     utm_medium: params.get('utm_medium') ?? '',
     utm_campaign: params.get('utm_campaign') ?? '',
     referrer,
     landing_page: location.pathname + (qs ? `?${qs}` : ''),
-    source,
+    gclid: params.get('gclid') || params.get('gbraid') || params.get('wbraid') || '',
+    fbclid: params.has('fbclid'),
     first_seen: new Date().toISOString(),
   };
+  return { ...ft, source: classify(ft) };
 }
 
 /** Records the first touch once; later page views leave it alone. */
@@ -75,7 +126,10 @@ export function recordFirstTouch(): void {
 export function getFirstTouch(): FirstTouch {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as FirstTouch;
+    if (raw) {
+      const ft = JSON.parse(raw) as FirstTouch;
+      return { ...ft, source: classify(ft) };
+    }
   } catch {}
   return capture();
 }
