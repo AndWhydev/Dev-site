@@ -55,6 +55,8 @@ sources:
     url: "https://www.resourced.com.au/articles/contractor-day-rates-australia-guide-2026"
     publisher: "Re:Sourced"
 related:
+  - title: "What does the drip pricing ban mean for our checkout and booking software?"
+    href: "/guides/drip-pricing-ban-checkout-software"
   - title: "How much does it cost to build an app like Uber or Airtasker?"
     href: "/guides/booking-marketplace-app-cost-australia"
   - title: "How much does custom software cost in Australia?"
