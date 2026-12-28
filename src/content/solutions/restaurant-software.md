@@ -68,6 +68,8 @@ sources:
 related:
   - title: "What does the drip pricing ban mean for our checkout and booking software?"
     href: "/guides/drip-pricing-ban-checkout-software"
+  - title: "Can digital food safety records meet Standard 3.2.2A?"
+    href: "/guides/digital-food-safety-records-standard-3-2-2a"
   - title: "Should my restaurant build its own ordering app or stay on Uber Eats?"
     href: "/guides/restaurant-own-ordering-app-vs-uber-eats"
   - title: "Hotel software and AI in Australia"
@@ -147,7 +149,7 @@ If you do build one, the Privacy Act is the boundary. The OAIC says businesses w
 
 **Since December 2023 most food service businesses need a certified food safety supervisor, trained food handlers and, for category one businesses, records proving they manage the riskiest activities.** FSANZ explains that category one and two businesses must appoint a food safety supervisor whose certificate was obtained within the past 5 years and who is reasonably available to food handlers. Category one businesses must also keep records of prescribed activities, such as receiving, storing, cooling and displaying ready to eat potentially hazardous food, for at least 3 months.
 
-FSANZ is clear that electronic records, data logger graphs, photos and notes on invoices all count. That makes a simple kitchen app worthwhile for groups: temperature probes or loggers feeding a daily log, receiving checks on a tablet, supervisor certificates with expiry dates, and an exportable report per venue for when the environmental health officer visits.
+FSANZ is clear that electronic records, data logger graphs, photos and notes on invoices all count. That makes a simple kitchen app worthwhile for groups: temperature probes or loggers feeding a daily log, receiving checks on a tablet, supervisor certificates with expiry dates, and an exportable report per venue for when the environmental health officer visits. Our guide to [digital food safety records under Standard 3.2.2A](/guides/digital-food-safety-records-standard-3-2-2a) compares apps, sensors and custom builds, with costs.
 
 ## How should rostering handle Hospitality Award penalty rates?
 
