@@ -59,6 +59,8 @@ sources:
 related:
   - title: "AI in healthcare: privacy, TGA rules and My Health Record"
     href: "/solutions/ai-in-healthcare"
+  - title: "Should a pharmacy use MedAdvisor or build its own app?"
+    href: "/guides/pharmacy-app-medadvisor-or-build-own"
   - title: "GP practice software"
     href: "/solutions/gp-clinic-software"
   - title: "Retail and ecommerce software"
