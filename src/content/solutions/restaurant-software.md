@@ -72,6 +72,8 @@ related:
     href: "/guides/digital-food-safety-records-standard-3-2-2a"
   - title: "Should my restaurant build its own ordering app or stay on Uber Eats?"
     href: "/guides/restaurant-own-ordering-app-vs-uber-eats"
+  - title: "Should our venue keep me&u for QR ordering or build its own?"
+    href: "/guides/qr-ordering-me-and-u-or-build-own"
   - title: "Hotel software and AI in Australia"
     href: "/solutions/hotel-software"
   - title: "Registered club software"
