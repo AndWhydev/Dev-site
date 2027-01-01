@@ -12,7 +12,7 @@ method:
   - "What PIE is, who can apply, its browser and API options, the 24 hour alert cycle and the fee table come from Ahpra's Practitioner Information Exchange page (marked page reviewed 14 June 2023), read on 25 December 2026. The fees are as Ahpra lists them; confirm current fees and GST treatment with Ahpra before you budget."
   - "The other employer checking routes, the status of Multiple Registration Checks and the National Register copy and extract fees come from Ahpra's employer services, check your employee's registration, external data exchange and National Register copy or extract pages, read on 25 December 2026."
   - "Renewal dates and the one month late period come from Ahpra's registration renewal page, read on 25 December 2026."
-  - "What health services should verify, the advice to use PIE and the three to five year recredentialing interval come from the Australian Commission on Safety and Quality in Health Care's May 2026 credentialing guidance for health services and its NSQHS Action 1.24 page, read on 25 December 2026."
+  - "What health services should verify, the advice to use PIE and the three to five year recredentialing interval come from the Australian Commission on Safety and Quality in Health Care's May 2026 credentialing guidance for health services and its NSQHS Clinical Governance Standard page (Action 1.24). The guidance was read on 25 December 2026 and the standard page link was checked on 1 January 2027."
   - "Build ranges come from our API integration cost guide and our private hospital software page: typical Australian agency effort, AUD, ex GST. They are ranges, not quotes. Both worked examples are hypothetical."
 faqs:
   - q: "Does Ahpra have an API?"
@@ -49,8 +49,8 @@ sources:
   - title: "Credentialing and defining scope of practice: guidance for health services"
     url: "https://www.safetyandquality.gov.au/sites/default/files/2026-05/Credentialing-and-defining-scope-of-practice-guidance-for-health-services_0.pdf"
     publisher: "Australian Commission on Safety and Quality in Health Care"
-  - title: "Action 1.24: credentialing"
-    url: "https://safetyandquality.gov.au/node/3596"
+  - title: "Clinical Governance Standard, Action 1.24: credentialing"
+    url: "https://www.safetyandquality.gov.au/national-standards/nsqhs-standards/clinical-governance-standard"
     publisher: "Australian Commission on Safety and Quality in Health Care"
 related:
   - title: "Private hospital and day surgery software"
