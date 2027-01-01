@@ -412,12 +412,13 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     messageInput.value = `I'm interested in ${interest}.\n\n`;
   }
 
-  // True once GoHighLevel has this enquiry, so a retry after a failed email
-  // doesn't create the lead twice or restart its texts.
-  let sentToGhl = false;
+  // The last enquiry sent to GoHighLevel and whether it arrived, so a retry after
+  // a failed email doesn't create the lead twice.
+  let ghl: { lead: string; ok: Promise<boolean> } | null = null;
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (btn?.disabled) return; // already sending
     checkPhone();
     checkEmail();
     if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -444,36 +445,45 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     // GoHighLevel: post the lead with its tracking fields to the inbound
     // webhook (keepalive survives the redirect to /thank-you). Independent of
     // the email below, so a failure in one doesn't lose the other.
-    if (GHL_LEAD_WEBHOOK_URL && !sentToGhl) {
-      sentToGhl = true;
-      fetch(GHL_LEAD_WEBHOOK_URL, {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          first_name: v('firstName'),
-          last_name: v('lastName'),
-          email: v('email'),
-          phone: auPhone(v('phone')) ?? v('phone'),
-          budget: v('budget'),
-          // GHL maps 15 keys (workflow #1.2); the NDA request, chosen package
-          // and form page go in the message so nothing is lost.
-          message: [
-            interest ? `Interested in: ${interest}` : null,
-            fd.get('nda') ? 'NDA requested before discussing details' : null,
-            `Sent from: ${window.location.pathname}`,
-            '',
-            v('message'),
-          ].filter((l) => l !== null).join('\n'),
-          how_did_you_find_us: v('found'),
-          ai_question: aiQuestion,
-          ...leadFields(ft),
-          utm_source: ft.utm_source,
-          utm_medium: ft.utm_medium,
-          utm_campaign: ft.utm_campaign,
-          gclid: ft.gclid ?? '',
-        }),
-      }).then((r) => { if (!r.ok) sentToGhl = false; }, () => { sentToGhl = false; });
+    if (GHL_LEAD_WEBHOOK_URL) {
+      const lead = JSON.stringify({
+        first_name: v('firstName'),
+        last_name: v('lastName'),
+        email: v('email'),
+        phone: auPhone(v('phone')) ?? v('phone'),
+        budget: v('budget'),
+        // GHL maps 15 keys (workflow #1.2); the NDA request, chosen package
+        // and form page go in the message so nothing is lost.
+        message: [
+          interest ? `Interested in: ${interest}` : null,
+          fd.get('nda') ? 'NDA requested before discussing details' : null,
+          `Sent from: ${window.location.pathname}`,
+          '',
+          v('message'),
+        ].filter((l) => l !== null).join('\n'),
+        how_did_you_find_us: v('found'),
+        ai_question: aiQuestion,
+        ...leadFields(ft),
+        utm_source: ft.utm_source,
+        utm_medium: ft.utm_medium,
+        utm_campaign: ft.utm_campaign,
+        gclid: ft.gclid ?? '',
+      });
+      // On a retry, skip this only if GoHighLevel already has the same details.
+      // A slow first attempt gets 3 seconds to report back.
+      const alreadySent = ghl?.lead === lead
+        && (await Promise.race([ghl.ok, new Promise<boolean>((r) => setTimeout(() => r(true), 3000))]));
+      if (!alreadySent) {
+        ghl = {
+          lead,
+          ok: fetch(GHL_LEAD_WEBHOOK_URL, {
+            method: 'POST',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: lead,
+          }).then((r) => r.ok, () => false),
+        };
+      }
     }
     const name = `${v('firstName')} ${v('lastName')}`.trim();
     const subject = `Website enquiry · ${name}`;
@@ -507,14 +517,18 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
       return;
     }
 
+    // A send that hangs for 20 seconds shows the fallback below.
+    const hung = new AbortController();
+    const timer = setTimeout(() => hung.abort(), 20000);
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        signal: AbortSignal.timeout(20000), // a hung send shows the fallback below
+        signal: hung.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: key, subject, from_name: name, replyto: v('email'), message: body }),
       });
       const json = await res.json();
+      clearTimeout(timer);
 
       if (json.success) {
         // Google Ads lead tracking: push the event, then send them to the
@@ -537,6 +551,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
         throw new Error('send failed');
       }
     } catch {
+      clearTimeout(timer);
       // Keep what they typed and give them a one tap fallback.
       const mail = `mailto:andy@awlabs.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       showError(`Sorry, your message didn't send. Please try again, <a href="${mail}">email it to us instead</a>, or call <a href="tel:1800714148">1800 714 148</a>.`);

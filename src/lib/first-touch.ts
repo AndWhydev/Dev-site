@@ -92,6 +92,14 @@ export function classify(ft: Omit<FirstTouch, 'source'> & { source?: string }): 
   return 'Direct';
 }
 
+/** Drops personal details (email, phone, name) that arrive in a link. */
+function withoutPersonal(page: string): string {
+  const [path, query = ''] = page.split('?');
+  const kept = [...new URLSearchParams(query)].filter(([k, v]) => !/mail|phone|mobile|name|address/i.test(k) && !v.includes('@'));
+  const qs = new URLSearchParams(kept).toString();
+  return path + (qs ? `?${qs}` : '');
+}
+
 const googleClickId = (params: URLSearchParams) =>
   params.get('gclid') || params.get('gbraid') || params.get('wbraid') || '';
 
@@ -99,7 +107,8 @@ const googleClickId = (params: URLSearchParams) =>
  * Adds a later Google Ads click: its ID is always sent, and a visitor whose
  * first visit was Direct counts as Google Ads. Any other first source stays.
  */
-function withLaterClick(ft: FirstTouch): FirstTouch {
+function withLaterClick(stored: FirstTouch): FirstTouch {
+  const ft = { ...stored, landing_page: withoutPersonal(stored.landing_page ?? '') };
   const source = classify(ft);
   if (!ft.later_gclid) return { ...ft, source };
   return { ...ft, gclid: ft.gclid || ft.later_gclid, source: source === 'Direct' ? 'Google Ads' : source };
@@ -114,9 +123,7 @@ function capture(): FirstTouch {
   } catch {}
 
   const landing = new URLSearchParams(params);
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid',
-    // never store or forward personal details that arrive in a link
-    'email', 'phone', 'name', 'first_name', 'last_name'].forEach((k) => landing.delete(k));
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach((k) => landing.delete(k));
   const qs = landing.toString();
 
   const ft = {
@@ -124,7 +131,7 @@ function capture(): FirstTouch {
     utm_medium: params.get('utm_medium') ?? '',
     utm_campaign: params.get('utm_campaign') ?? '',
     referrer,
-    landing_page: location.pathname + (qs ? `?${qs}` : ''),
+    landing_page: withoutPersonal(location.pathname + (qs ? `?${qs}` : '')),
     gclid: googleClickId(params),
     fbclid: params.has('fbclid'),
     first_seen: new Date().toISOString(),
