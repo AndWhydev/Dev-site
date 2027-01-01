@@ -55,6 +55,8 @@ export interface FirstTouch {
   landing_page: string;
   /** Google Ads click ID (gclid, or gbraid/wbraid on iOS), '' when none. */
   gclid?: string;
+  /** Google Ads click ID from a later visit, kept when the first visit had none. */
+  later_gclid?: string;
   /** True when the first visit carried a Meta click ID (fbclid). */
   fbclid?: boolean;
   /** The channel, see the file comment. Recomputed by getFirstTouch. */
@@ -90,6 +92,19 @@ export function classify(ft: Omit<FirstTouch, 'source'> & { source?: string }): 
   return 'Direct';
 }
 
+const googleClickId = (params: URLSearchParams) =>
+  params.get('gclid') || params.get('gbraid') || params.get('wbraid') || '';
+
+/**
+ * Adds a later Google Ads click: its ID is always sent, and a visitor whose
+ * first visit was Direct counts as Google Ads. Any other first source stays.
+ */
+function withLaterClick(ft: FirstTouch): FirstTouch {
+  const source = classify(ft);
+  if (!ft.later_gclid) return { ...ft, source };
+  return { ...ft, gclid: ft.gclid || ft.later_gclid, source: source === 'Direct' ? 'Google Ads' : source };
+}
+
 function capture(): FirstTouch {
   const params = new URLSearchParams(location.search);
   let referrer = '';
@@ -99,7 +114,9 @@ function capture(): FirstTouch {
   } catch {}
 
   const landing = new URLSearchParams(params);
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach((k) => landing.delete(k));
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid',
+    // never store or forward personal details that arrive in a link
+    'email', 'phone', 'name', 'first_name', 'last_name'].forEach((k) => landing.delete(k));
   const qs = landing.toString();
 
   const ft = {
@@ -108,17 +125,21 @@ function capture(): FirstTouch {
     utm_campaign: params.get('utm_campaign') ?? '',
     referrer,
     landing_page: location.pathname + (qs ? `?${qs}` : ''),
-    gclid: params.get('gclid') || params.get('gbraid') || params.get('wbraid') || '',
+    gclid: googleClickId(params),
     fbclid: params.has('fbclid'),
     first_seen: new Date().toISOString(),
   };
   return { ...ft, source: classify(ft) };
 }
 
-/** Records the first touch once; later page views leave it alone. */
+/** Records the first touch once. Later page views only add a new Google Ads click ID. */
 export function recordFirstTouch(): void {
   try {
-    if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(capture()));
+    const raw = localStorage.getItem(KEY);
+    if (!raw) { localStorage.setItem(KEY, JSON.stringify(capture())); return; }
+    const click = googleClickId(new URLSearchParams(location.search));
+    const ft = JSON.parse(raw) as FirstTouch;
+    if (click && click !== ft.gclid) localStorage.setItem(KEY, JSON.stringify({ ...ft, later_gclid: click }));
   } catch {}
 }
 
@@ -127,8 +148,7 @@ export function getFirstTouch(): FirstTouch {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
-      const ft = JSON.parse(raw) as FirstTouch;
-      return { ...ft, source: classify(ft) };
+      return withLaterClick(JSON.parse(raw) as FirstTouch);
     }
   } catch {}
   return capture();

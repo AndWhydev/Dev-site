@@ -90,7 +90,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     </div>
     <div class="form-group">
       <label for="message">Tell Us About Your Project *</label>
-      <textarea id="message" name="message" required rows="5" placeholder="Describe what you're trying to build or the problem you need to solve. The more context you give, the better prepared we'll be for our call."></textarea>
+      <textarea id="message" name="message" required rows="5" maxlength="5000" placeholder="Describe what you're trying to build or the problem you need to solve. The more context you give, the better prepared we'll be for our call."></textarea>
     </div>
     <div class="form-check">
       <label>
@@ -412,6 +412,10 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     messageInput.value = `I'm interested in ${interest}.\n\n`;
   }
 
+  // True once GoHighLevel has this enquiry, so a retry after a failed email
+  // doesn't create the lead twice or restart its texts.
+  let sentToGhl = false;
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     checkPhone();
@@ -440,7 +444,8 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     // GoHighLevel: post the lead with its tracking fields to the inbound
     // webhook (keepalive survives the redirect to /thank-you). Independent of
     // the email below, so a failure in one doesn't lose the other.
-    if (GHL_LEAD_WEBHOOK_URL) {
+    if (GHL_LEAD_WEBHOOK_URL && !sentToGhl) {
+      sentToGhl = true;
       fetch(GHL_LEAD_WEBHOOK_URL, {
         method: 'POST',
         keepalive: true,
@@ -468,7 +473,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
           utm_campaign: ft.utm_campaign,
           gclid: ft.gclid ?? '',
         }),
-      }).catch(() => {});
+      }).then((r) => { if (!r.ok) sentToGhl = false; }, () => { sentToGhl = false; });
     }
     const name = `${v('firstName')} ${v('lastName')}`.trim();
     const subject = `Website enquiry · ${name}`;
@@ -505,6 +510,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
+        signal: AbortSignal.timeout(20000), // a hung send shows the fallback below
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: key, subject, from_name: name, replyto: v('email'), message: body }),
       });
