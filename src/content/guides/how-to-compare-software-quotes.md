@@ -54,6 +54,8 @@ related:
     href: "/guides/custom-software-development-cost-australia"
   - title: "Fixed price vs time and materials"
     href: "/guides/fixed-price-vs-time-and-materials"
+  - title: "How much deposit should I pay a software developer in Australia?"
+    href: "/guides/how-much-deposit-software-developer"
   - title: "What to check before signing a software development contract"
     href: "/guides/software-development-contract-checklist"
   - title: "How to choose a software development company in Australia"

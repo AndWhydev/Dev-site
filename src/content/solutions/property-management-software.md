@@ -54,6 +54,8 @@ sources:
     url: "https://expeed.com.au/articles/custom-software-cost-australia-2026"
     publisher: "Expeed Software"
 related:
+  - title: "Can we connect our own software to PropertyMe?"
+    href: "/guides/connect-own-software-to-propertyme"
   - title: "Real estate CRM and AI for sales agencies"
     href: "/solutions/real-estate-agency-software"
   - title: "Customer portal development"
