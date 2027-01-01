@@ -24,7 +24,7 @@ faqs:
   - q: "Can AI predict which members will cancel?"
     a: "It can rank members by risk using visit frequency, class bookings, payment failures and tenure, so staff contact the right people first. It works best on several thousand members of history. For a single small studio, a simple rule such as no visit in 21 days usually does as well."
   - q: "Have you built software for gyms or fitness businesses?"
-    a: "Not for a gym or studio chain. We have worked with fitness businesses: a personal trainer whose client payments and continuing payment plans we automated through her website, and an online health and fitness coaching business whose systems we security tested, fixing the hole we found and setting up monitoring. Both share their experience on our client stories page."
+    a: "Not for a gym or studio chain. We have worked with a personal trainer whose client payments and continuing payment plans we automated through her website. She shares her experience on our client stories page."
 sources:
   - title: "Competition and Consumer Amendment (Unfair Trading Practices) Act 2026"
     url: "https://www.legislation.gov.au/C2026A00064/asmade/text"
@@ -140,7 +140,7 @@ A practical test before you change platforms: export the last 12 months of disho
 
 ## Where do personal trainers and online coaches fit?
 
-**Coaches need payments, programs and client records more than access control or classes.** This is where AWLabs has real fitness experience. We set up a personal trainer's website so client payments and continuing payment plans run automatically, and we tested the security of an online health and fitness coaching business that holds a lot of client information, fixed the weakness we found and put monitoring in place. Both are on our [client stories](/client-stories) page. Neither was a gym chain, so we don't claim gym platform experience.
+**Coaches need payments, programs and client records more than access control or classes.** This is where AWLabs has real fitness experience. We set up a personal trainer's website so client payments and continuing payment plans run automatically. Her story is on our [client stories](/client-stories) page. That wasn't a gym chain, so we don't claim gym platform experience.
 
 ## When is a branded app worth building, and what does it cost?
 

@@ -176,6 +176,6 @@ If the audit shows the project is in serious trouble, our [software project resc
 
 We review code, architecture, dependencies, security, infrastructure and delivery practices, and produce a severity rated report with a remediation estimate. We work under NDA, read only where possible, and report to whoever commissioned the audit. AWLabs is not CREST accredited, and where a customer or contract requires an accredited penetration test, we help scope it and refer the testing to a specialist firm. Senior engineers lead every build and every audit.
 
-Security review is where independent eyes matter most. Nat, who runs an online health and fitness coaching business, described what that looked like in a [client story](/client-stories): "They even tried to break into our systems themselves looking for weaknesses like a real attacker would and they found a security hole, fixed it and put monitoring in place to keep an eye on things moving forward."
+Security review is where independent eyes matter most.
 
 The first step is a Development Consult, a 15 minute call. Our [code audit service](/services/code-audit) explains scope and timing. If the audit leads to a build with us, that build is priced as a fixed price Schedule of Work with three options: The Minimum, The Recommended and The Complete.

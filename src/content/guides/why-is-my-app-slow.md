@@ -131,7 +131,7 @@ Ask any team proposing work which column it belongs in, and what measurement sho
 
 **Slowness justifies an audit when it comes with other symptoms: frequent bugs, fear of releasing, rising hosting bills, and nobody confident about how the system works.** At that point speed is a symptom of a deeper problem.
 
-An audit should give you a ranked list of causes with evidence, not opinions. It should separate what to fix now from what to plan, and it should say plainly if the app is worth keeping. Often it is. Dave, a construction business owner, came to us after a platform another company built for him left him worse off. In his words: "If you ever left with a mess and you think like you had to start over again, talk to Andy and the team first. There might be a lot more worth saving than what you think." His full story is on our [client stories](/client-stories) page.
+An audit should give you a ranked list of causes with evidence, not opinions. It should separate what to fix now from what to plan, and it should say plainly if the app is worth keeping. Often it is.
 
 If your app was generated with an AI builder, the same diagnosis applies, with a few extra checks; see [is my AI built app production ready](/guides/make-ai-built-app-production-ready). For the wider keep or rebuild question, see [rewrite vs refactor](/guides/rewrite-vs-refactor-legacy-software).
 
