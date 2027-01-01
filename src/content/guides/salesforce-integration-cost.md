@@ -6,7 +6,7 @@ description: "Salesforce integration costs in Australia: build ranges in AUD, th
 eyebrow: "Cost guide"
 category: cost
 published: 2026-12-24
-updated: 2026-12-24
+updated: 2027-01-01
 summary: "A custom Salesforce integration typically costs $5k to $18k (AUD, ex GST) for a scheduled one way sync and $16k to $60k for a reliable two way sync. Check your edition first: Salesforce lists the Web Services API as a paid add on for Pro Suite, while Enterprise and Unlimited include it. High volume extras cost more."
 method:
   - "Edition prices come from Salesforce's Australian Sales Cloud pricing page (modified 18 November 2026) and small business pricing page (modified 27 October 2026), checked on 24 December 2026. Salesforce's pages don't say whether the AUD prices include GST."

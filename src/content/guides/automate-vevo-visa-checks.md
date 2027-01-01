@@ -6,7 +6,7 @@ description: "How Australian employers, recruiters and labour hire firms automat
 eyebrow: "Integration guide"
 category: australia
 published: 2026-12-21
-updated: 2026-12-21
+updated: 2027-01-01
 summary: "Yes. Home Affairs' free VEVO lets registered organisations check the work conditions of visa holders who give permission, and gateway providers connect software to it through the VEVO Business Service for batch, API and scheduled checks. Most employers should use the check built into their HR platform or a provider; build only the workflow around it."
 method:
   - "VEVO access, permission and cost come from the Home Affairs pages Check visa conditions online (last updated 18 November 2026) and Information for employers and labour hire intermediaries (last updated 24 December 2026). Both were read on 21 December 2026, and the second was checked again on 1 January 2027 after it was updated. The VEVO for organisations page did not show its step by step instructions when read, so this page does not describe them."

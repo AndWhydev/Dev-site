@@ -6,7 +6,7 @@ description: "How Australian agencies connect their own software or AI to Proper
 eyebrow: "Integration guide"
 category: explainer
 published: 2026-12-23
-updated: 2026-12-23
+updated: 2027-01-01
 summary: "Yes, in three ways. PropertyMe's Advanced plan includes read access to its API, so your own dashboards, reports or portals can read your rent roll. AiMe Connect, on the same plan, lets Claude or ChatGPT read your portfolio. A product serving many agencies applies to join PropertyMe's marketplace. Neither agency route writes data back at the time of writing."
 method:
   - "Plan names, prices and the features each plan adds come from PropertyMe's Australian pricing page (modified 25 November 2026) and its plan comparison page (modified 16 September 2026), both read on 23 December 2026. Prices are AUD, ex GST, per 100 properties a month."
@@ -89,7 +89,7 @@ PropertyMe's integrations page lists about 60 integrations at the time of writin
 
 ## What does the Advanced plan's API give you?
 
-**It gives your software read access to your agency's PropertyMe data, on the Advanced plan or above.** PropertyMe's comparison page lists "API Read Access" among the features Advanced adds over Standard, alongside Bills AI. PropertyMe's upgrade page also lists Reply with AiMe and AiMe Comply under Advanced, while its pricing page lists them under Standard, so confirm which plan includes them.
+**It gives your software read access to your agency's PropertyMe data, on the Advanced plan or above.** PropertyMe's comparison page lists "API Read Access" among the features Advanced adds over Standard, alongside Bills AI. The same page also lists Reply with AiMe and AiMe Comply under Advanced, while its pricing page lists them under Standard, so confirm which plan includes them.
 
 Read access is enough for a lot of useful work: a portfolio dashboard, an owner reporting portal, arrears and lease renewal alerts in your own tools, or joining rent roll data with your CRM or accounts. It is not enough for anything that changes PropertyMe, such as creating maintenance jobs, updating tenancies or posting bills. Those still happen in PropertyMe or through an integration that has write access.
 

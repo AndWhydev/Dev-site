@@ -6,7 +6,7 @@ description: "How much deposit to pay a software developer in Australia: a fair 
 eyebrow: "Cost guide"
 category: cost
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2027-01-01
 summary: "No Australian law sets a figure. A fair deposit pays for the work the developer commits before your first milestone, which in a schedule of 3 to 5 equal payments is a fifth to a third of the price. Pay the rest against milestones you can test, keep a final payment until acceptance, and never pay everything upfront."
 method:
   - "The unfair contract terms rules come from the ACCC's Contracts page for business (modified 21 July 2026), read on 22 December 2026: the small business test, the examples of unfair terms and the exclusion for upfront price terms."
