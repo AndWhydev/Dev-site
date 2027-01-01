@@ -6,17 +6,17 @@ description: "How Australian health services automate Ahpra registration checks:
 eyebrow: "Integration guide"
 category: explainer
 published: 2026-12-25
-updated: 2026-12-25
-summary: "Yes, through Ahpra's Practitioner Information Exchange (PIE), a paid service for approved organisations. PIE offers a browser portal with daily email alerts when a practitioner's details or status change, and a SOAP web service your credentialing or HR system can query. The public register is free but checks one practitioner at a time."
+updated: 2027-01-01
+summary: "Yes, through Ahpra's Practitioner Information Exchange (PIE), a paid service for approved organisations. It offers a browser portal with daily alerts, and a web service your credentialing or HR system can query. Ahpra is moving API users from SOAP to REST between July 2027 and June 2028, so check timing first."
 method:
-  - "What PIE is, who can apply, its browser and API options, the 24 hour alert cycle and the fee table come from Ahpra's Practitioner Information Exchange page (marked page reviewed 14 June 2023), read on 25 December 2026. The fees are as Ahpra lists them; confirm current fees and GST treatment with Ahpra before you budget."
+  - "What PIE is, who can apply, its browser and API options, the 24 hour alert cycle and the fee table come from Ahpra's Practitioner Information Exchange page (marked page reviewed 22 December 2026), read on 25 December 2026 and again on 1 January 2027, and its PIE FAQ. The move from SOAP to REST comes from the same page. The fees are as Ahpra lists them; confirm current fees and GST treatment with Ahpra before you budget."
   - "The other employer checking routes, the status of Multiple Registration Checks and the National Register copy and extract fees come from Ahpra's employer services, check your employee's registration, external data exchange and National Register copy or extract pages, read on 25 December 2026."
   - "Renewal dates and the one month late period come from Ahpra's registration renewal page, read on 25 December 2026."
   - "What health services should verify, the advice to use PIE and the three to five year recredentialing interval come from the Australian Commission on Safety and Quality in Health Care's May 2026 credentialing guidance for health services and its NSQHS Clinical Governance Standard page (Action 1.24). The guidance was read on 25 December 2026 and the standard page link was checked on 1 January 2027."
   - "Build ranges come from our API integration cost guide and our private hospital software page: typical Australian agency effort, AUD, ex GST. They are ranges, not quotes. Both worked examples are hypothetical."
 faqs:
   - q: "Does Ahpra have an API?"
-    a: "Yes, as part of the Practitioner Information Exchange. Ahpra describes an API web service that returns structured XML through a SOAP web service, for approved organisations that integrate it with HR, credentialing or recruitment systems. You apply, sign a commercial contract, test in a test environment, then move to production."
+    a: "Yes, as part of the Practitioner Information Exchange. Ahpra describes an API web service that returns structured XML through a SOAP web service, for approved organisations that integrate it with HR, credentialing or recruitment systems. Ahpra is replacing that service with a REST API, and organisations on the SOAP service must move between 1 July 2027 and 30 June 2028. You apply, sign a commercial contract, test in a test environment, then move to production."
   - q: "How much does Ahpra PIE cost?"
     a: "Ahpra's PIE page lists browser access at an $800 installation fee and a $200 annual support fee, and API access at $4,000 installation and $1,000 annual support. Each unique practitioner registration number queried is $1 a year. Extra browser users are $500 each. Confirm current fees with Ahpra before you budget."
   - q: "Can PIE alert us when a practitioner gets conditions on their registration?"
@@ -87,10 +87,10 @@ Ahpra also lists Multiple Registration Checks, an older bulk service. Its check 
 
 The details that shape a build:
 
-- **Format.** Structured XML through a SOAP web service, not a modern REST and JSON API. Allow time for that in the integration.
+- **Format, and it is changing.** Today's service returns structured XML through a SOAP web service. Ahpra says it is replacing it with a new REST API, that anyone who integrates with SOAP now must move to REST between 1 July 2027 and 30 June 2028, and that the move may add cost. Ask Ahpra when REST opens before you build. If you can't wait, keep the connection in one small, separate piece of code so it can be swapped.
 - **Lookup key.** You must hold each practitioner's Ahpra registration number. Collect it at onboarding and validate it before anything else depends on it.
 - **No alerts through the API.** Ahpra's fee table shows Alert as available for browser access and not available for the API. Your system has to run its own scheduled checks and compare each result with the last one.
-- **Data refresh.** Ahpra says PIE is updated once every 24 hours, so a nightly check is as fresh as the data gets.
+- **Data refresh.** Ahpra says PIE is updated every 24 hours, so a nightly check suits it. The public Register is refreshed more often, so check it directly when timing matters.
 - **Onboarding.** You apply, Ahpra reviews the application (it says this can take up to two weeks), you sign a standard commercial contract, then you get a test environment before production access.
 
 Before you scope a build, get these answers from Ahpra in writing:
@@ -100,7 +100,7 @@ Before you scope a build, get these answers from Ahpra in writing:
 - [ ] Whether repeat queries on the same registration number within a year are free for your account, as the PIE page describes
 - [ ] Any limits on how many queries you can run a day
 - [ ] What the services agreement allows you to do with the data, and for how long you can keep it
-- [ ] How much notice Ahpra gives before changing the web service
+- [ ] When the new REST API opens, what it returns, and what moving from SOAP will cost you
 
 ## What does credentialing guidance expect you to check?
 
@@ -132,7 +132,7 @@ The same guidance says recredentialing should happen at intervals of three to fi
 | Most other registered professions, including psychologists, physiotherapists, pharmacists, dental practitioners and paramedics | 30 November |
 | Provisional or limited registration, any profession | Anniversary of when registration was first granted |
 
-Ahpra's renewal page says general, specialist and non practising registrants have a one month late period after expiry, and registration stays in force while a renewal application is being decided. If no application is made in the late period, the registration lapses and the practitioner comes off the register. A sensible rule for software: flag at the expiry date, escalate at the end of the late period, and block rostering or theatre booking only when the register shows the practitioner is no longer registered.
+Ahpra's renewal page gives practitioners a one month late period after expiry, and registration stays in force while a renewal application is being decided. If no application is made in the late period, the registration lapses and the practitioner comes off the register. A sensible rule for software: flag at the expiry date, escalate at the end of the late period, and block rostering or theatre booking only when the register shows the practitioner is no longer registered.
 
 ## What does automating it cost?
 

@@ -89,7 +89,7 @@ PropertyMe's integrations page lists about 60 integrations at the time of writin
 
 ## What does the Advanced plan's API give you?
 
-**It gives your software read access to your agency's PropertyMe data, on the Advanced plan or above.** PropertyMe's comparison page lists "API Read Access" among the features Advanced adds over Standard, alongside Reply with AiMe, AiMe Comply and Bills AI.
+**It gives your software read access to your agency's PropertyMe data, on the Advanced plan or above.** PropertyMe's comparison page lists "API Read Access" among the features Advanced adds over Standard, alongside Bills AI. PropertyMe's upgrade page also lists Reply with AiMe and AiMe Comply under Advanced, while its pricing page lists them under Standard, so confirm which plan includes them.
 
 Read access is enough for a lot of useful work: a portfolio dashboard, an owner reporting portal, arrears and lease renewal alerts in your own tools, or joining rent roll data with your CRM or accounts. It is not enough for anything that changes PropertyMe, such as creating maintenance jobs, updating tenancies or posting bills. Those still happen in PropertyMe or through an integration that has write access.
 
@@ -125,10 +125,10 @@ Before you switch it on, check the data settings of the AI plan your staff use. 
 |---|---|---|
 | Basic | $145 | Trust accounting with payments |
 | Standard | $180 | Xero integration, bank feeds, insights dashboard and reporting |
-| Advanced | $205 | Adds API read access, AiMe Connect, Reply with AiMe, AiMe Comply, Bills AI |
+| Advanced | $205 | Adds API read access, AiMe Connect and Bills AI |
 | Premier | Contact PropertyMe | Adds group reporting and a dedicated email domain |
 
-Manage PM plans have a minimum of 200 properties. PropertyMe also lists a start up package for up to 100 properties is $190 a month ex GST.
+Manage PM plans have a minimum of 200 properties. PropertyMe also lists a start up package for up to 100 properties at $190 a month ex GST.
 
 **Worked example 1 (hypothetical): a 400 property rent roll moving from Standard to Advanced.**
 

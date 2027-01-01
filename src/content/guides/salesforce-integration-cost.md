@@ -7,7 +7,7 @@ eyebrow: "Cost guide"
 category: cost
 published: 2026-12-24
 updated: 2026-12-24
-summary: "A custom Salesforce integration typically costs $5k to $18k (AUD, ex GST) for a scheduled one way sync and $16k to $60k for a reliable two way sync. Check your edition first: Salesforce lists the Web Services API as a paid add on for Pro Suite, while Enterprise and Unlimited include it. Extras such as Change Data Capture cost more."
+summary: "A custom Salesforce integration typically costs $5k to $18k (AUD, ex GST) for a scheduled one way sync and $16k to $60k for a reliable two way sync. Check your edition first: Salesforce lists the Web Services API as a paid add on for Pro Suite, while Enterprise and Unlimited include it. High volume extras cost more."
 method:
   - "Edition prices come from Salesforce's Australian Sales Cloud pricing page (modified 18 November 2026) and small business pricing page (modified 27 October 2026), checked on 24 December 2026. Salesforce's pages don't say whether the AUD prices include GST."
   - "Add on prices come from Salesforce's Platform Add Ons page (modified 27 July 2026), checked on 24 December 2026. That page states its prices in USD, billed annually. Salesforce's Australian add on price list is a 2023 document, so we use it only where noted."
@@ -99,7 +99,7 @@ The ranges assume a blended agency rate of $1,100 to $1,500 a day, so a 15 day t
 | Pro Suite, AU$140 a user a month, billed annually | Add on available: US$25 a user a month, billed annually, on the Platform Add Ons page |
 | Professional | Add on, per the same page and the developer documentation |
 | Enterprise and Unlimited (legacy) | Included, per the Platform Add Ons page |
-| Core AU$273, Advanced AU$553, Max AU$770 a user a month, billed annually | Ask Salesforce to confirm in writing |
+| Core AU$273, Advanced AU$553, Max AU$770 a user a month, billed annually | Salesforce's pricing FAQ says Core includes APIs, but its feature table leaves the Web Services API row blank for all three, so get it confirmed in writing |
 
 Salesforce announced Core, Advanced and Max in September 2026 and compares Core and Advanced with the legacy Enterprise and Unlimited editions, but the announcement doesn't say whether API access is included in each. The pricing pages we checked don't say whether the AUD prices include GST.
 
@@ -114,7 +114,7 @@ There is one exception worth knowing. Salesforce's documentation says API access
 | Web Services API | $25 a user a month | Pro Suite or Professional orgs that need REST, SOAP, Bulk or Streaming APIs |
 | Additional API Calls | $25 a month for 10,000 daily calls | When the daily allocation is too small for your volumes |
 | Platform Events | $500 a month for 100,000 daily events | Event driven designs that need more daily events (listed for Enterprise and Unlimited) |
-| Change Data Capture | $5,000 an org a month | Streaming record changes out of Salesforce as they happen |
+| Change Data Capture | $5,000 an org a month | Streaming changes from more than five objects, or above the default daily event allocation |
 | Salesforce Connect | $4,000 a connection a month | Showing another system's data inside Salesforce without copying it (listed for Enterprise and Unlimited) |
 | MuleSoft Integration Starter or Advanced | Contact for pricing, annual contract | Large integration programs across many systems |
 
@@ -143,7 +143,7 @@ This example is hypothetical. A business has 12 users on Pro Suite and wants acc
 | Maintenance a year, low end | $16,500 × 15% | $2,475 AUD ex GST |
 | Maintenance a year, high end | $60,000 × 20% | $12,000 AUD ex GST |
 
-We assume the add on is charged for all 12 users because it is priced per user; confirm that with Salesforce. Maintenance uses the 15 to 20% of build a year from our [software maintenance cost guide](/guides/software-maintenance-cost), plus hosting for the integration service and any fees the accounting system charges for API access.
+We assume the add on is charged for all 12 users because it is priced per user, and that Pro Suite gets the daily allocation Salesforce publishes for Professional. Confirm both with Salesforce. Maintenance uses the 15 to 20% of build a year from our [software maintenance cost guide](/guides/software-maintenance-cost), plus hosting for the integration service and any fees the accounting system charges for API access.
 
 Two things would move this business to the low end: a clear rule for which system owns each field, and clean, matching customer records before the build starts. A messy customer list that must be deduplicated first moves it towards the high end.
 
@@ -154,7 +154,7 @@ Two things would move this business to the low end: a clear rule for which syste
 - [ ] Confirm your edition and whether API access is enabled. Ask Salesforce to put it in writing if you are on Pro Suite or one of the 2026 editions.
 - [ ] Use a Salesforce Integration user licence for the connection. The Salesforce Admins blog says Enterprise, Unlimited and Performance orgs get five at no extra cost, and they are API only, so you don't pay a full user licence for a system account. Salesforce notes that not every integration works with this licence.
 - [ ] Check AppExchange and the other system's integrations page for an existing connector before you pay for custom code.
-- [ ] Prefer a scheduled sync of changed records unless the business genuinely needs real time, so you avoid Change Data Capture or extra Platform Events.
+- [ ] Prefer a scheduled sync of changed records unless the business genuinely needs real time, so you avoid paying for extra Change Data Capture or Platform Events.
 - [ ] Ask your developer to estimate daily API calls in writing, with the working, so you know whether you will ever need Additional API Calls.
 - [ ] Clean and match customer and product records before the build, not during it.
 - [ ] Build and test in a sandbox or test org, and agree how a failed sync alerts someone.
