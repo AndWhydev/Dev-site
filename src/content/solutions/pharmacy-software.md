@@ -4,7 +4,7 @@ metaTitle: "Pharmacy Software and Apps in Australia: Build or Buy?"
 description: "Pharmacy software in Australia: dispense and POS, eScripts and the Active Script List, RTPM, AIR vaccination reporting, customer apps and group reporting."
 eyebrow: "Industry solution"
 published: 2026-11-08
-updated: 2026-11-08
+updated: 2027-01-02
 summary: "Community pharmacies should keep their dispense and point of sale software, because products such as Fred Dispense Plus, Z Dispense, Minfos and LOTS carry the electronic prescribing conformance, PBS claiming and real time prescription monitoring connections that no single pharmacy wants to own. Custom software pays off around them: reporting across a banner group's stores, booking and record keeping for vaccinations and other professional services, and branded customer apps. Any app that touches electronic prescriptions or the Active Script List has to go through the Australian Digital Health Agency's conformance process first."
 takeaways:
   - "An electronic prescription token is evidence of a prescription, not the prescription itself; once a pharmacy scans and dispenses it, it cannot be reused."
@@ -59,6 +59,8 @@ sources:
 related:
   - title: "AI in healthcare: privacy, TGA rules and My Health Record"
     href: "/solutions/ai-in-healthcare"
+  - title: "Should a pharmacy use MedAdvisor or build its own app?"
+    href: "/guides/pharmacy-app-medadvisor-or-build-own"
   - title: "GP practice software"
     href: "/solutions/gp-clinic-software"
   - title: "Retail and ecommerce software"
@@ -95,7 +97,7 @@ For developers, the ADHA's implementer site sets out separate conformance proces
 3. Mobile intermediary systems, which a mobile app uses to connect to the NPDS or ASL Registry.
 4. Mobile applications themselves.
 
-The ASL is only available through the NPDS, not a direct prescription delivery model. Healthcare Identifiers Service conformance is a prerequisite for prescribing and dispensing systems, and the Agency says its part of the final step typically takes 20 business days, on top of development and testing. Its site also flagged that Electronic Prescribing conformance profile 2.3 was due to be sunset on 30 September 2026, so check the current requirements before relying on any older product.
+The ASL is only available through the NPDS, not a direct prescription delivery model. Healthcare Identifiers Service conformance is a prerequisite for prescribing and dispensing systems, and the Agency says its part of the final step typically takes 20 business days, on top of development and testing. The Agency is also retiring Electronic Prescribing conformance profile 2.3 and says connections still using it will be disabled after 31 March 2027, so check the profile version of any older product.
 
 ## Real time prescription monitoring and monitored medicines
 

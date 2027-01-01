@@ -54,6 +54,8 @@ sources:
     url: "https://www.conducthq.com/journal/how-much-does-software-development-cost-in-australia/"
     publisher: "Conduct"
 related:
+  - title: "Should our NDIS software claim through the NDIA API or the bulk upload?"
+    href: "/guides/ndis-claiming-api-or-bulk-upload"
   - title: "NDIS provider software: build, buy or extend?"
     href: "/solutions/ndis-provider-software"
   - title: "AI for not for profits"

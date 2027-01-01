@@ -4,12 +4,12 @@ metaTitle: "NDIS Provider Software: Build, Buy or Extend?"
 description: "NDIS software for providers: when to buy a platform, when to build or integrate, and the incident, screening and claiming rules your systems must support."
 eyebrow: "Industry solution"
 published: 2026-11-08
-updated: 2026-11-08
+updated: 2027-01-02
 summary: "Most NDIS providers, especially small ones, should buy an established NDIS platform rather than build their own. Custom software earns its place around that platform: integrations with payroll, accounting and rostering, reporting the platform cannot do, connection to the NDIA's APIs through an approved route, and AI that drafts notes or reads documents for staff to check. Whatever you run, it has to evidence the NDIS Practice Standards, support incident reporting to the NDIS Commission within 24 hours for most reportable incidents, track worker screening, and cope with claiming through the myplace and my NDIS provider portals."
 takeaways:
   - "Buy a recognised NDIS platform first if you are a small or mid sized provider; build only the gaps it cannot fill."
   - "Most reportable incidents must be notified to the NDIS Commission within 24 hours of a registered provider becoming aware; unauthorised restrictive practices without harm within 5 business days."
-  - "Payment requests must be made within 2 years of a support being delivered, and claims for participants with plans in the NDIA's new computer system must use the bulk payment request upload."
+  - "Since 1 December 2026 claims must be submitted within 90 days of a support being delivered, unless exceptional circumstances apply, and claims for participants with plans in the NDIA's new computer system must use the bulk payment request upload."
   - "Software developers (aggregators) can only access the NDIA's APIs by partnering with a registered provider and completing extra cyber security activities."
   - "From 1 July 2026, supported independent living (SIL) and NDIS digital platform providers must register with the NDIS Commission."
 faqs:
@@ -49,6 +49,9 @@ sources:
   - title: "How to make a payment request"
     url: "https://ndis.gov.au/providers/pricing-and-payments/payments/how-make-payment-request"
     publisher: "National Disability Insurance Agency"
+  - title: "New 90 day claiming timeframe starts 1 December 2026"
+    url: "https://www.ndis.gov.au/news/11764-new-90-day-claiming-timeframe-starts-1-december-2026"
+    publisher: "National Disability Insurance Agency"
   - title: "How to connect to our systems"
     url: "https://ndis.gov.au/providers/working-provider/using-provider-portals/how-connect-our-systems"
     publisher: "National Disability Insurance Agency"
@@ -62,6 +65,8 @@ sources:
     url: "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-b-key-concepts"
     publisher: "Office of the Australian Information Commissioner"
 related:
+  - title: "Should our NDIS software claim through the NDIA API or the bulk upload?"
+    href: "/guides/ndis-claiming-api-or-bulk-upload"
   - title: "Aged care software"
     href: "/solutions/aged-care-software"
   - title: "AI in healthcare"
@@ -142,7 +147,7 @@ Timeframes run from when the registered provider became aware. That shapes the s
 
 ## What are the realities of claiming?
 
-**Claiming runs through the NDIA's provider portals or its APIs, and the rules on timing and format matter as much as the software.** The NDIA says payment requests must be submitted within 2 years after a support is delivered, and for NDIA managed participants it recommends claiming within 90 days, because later claims get extra checks and may be held for review for up to 28 days.
+**Claiming runs through the NDIA's provider portals or its APIs, and the rules on timing and format matter as much as the software.** From 1 December 2026, the NDIA says claims must be submitted within 90 days of the date the support was delivered, and later claims won't be paid unless exceptional circumstances apply. Your system has to know the age of every unclaimed support. Our guide on [claiming through the NDIA API or the bulk upload](/guides/ndis-claiming-api-or-bulk-upload) sets out the file rules, API approval steps and costs.
 
 The practical points for system design, as the NDIA describes them at the time of writing (November 2026):
 
