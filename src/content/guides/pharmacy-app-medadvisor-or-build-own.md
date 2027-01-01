@@ -38,7 +38,7 @@ sources:
     url: "https://www.fred.com.au/partner/medadvisor/plusone/"
     publisher: "Fred IT Group"
   - title: "MedAdvisor to customise app for TerryWhite Chemmart"
-    url: "https://pulseitmagazine.com.au/allied-health/4031-medadvisor-to-customise-app-for-terrywhite-chemmart/"
+    url: "https://www.pulseit.news/allied-health/medadvisor-to-customise-app-for-terrywhite-chemmart/"
     publisher: "Pulse+IT"
   - title: "Electronic prescribing: mobile applications conformance process"
     url: "https://implementer.digitalhealth.gov.au/resources/electronic-prescribing-mobile-applications-conformance-process"

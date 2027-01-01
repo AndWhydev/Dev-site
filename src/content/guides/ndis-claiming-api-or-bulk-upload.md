@@ -6,12 +6,12 @@ description: "How custom NDIS software claims: the myplace bulk payment file, ND
 eyebrow: "Integration guide"
 category: australia
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2027-01-01
 summary: "Most providers with their own system should have it produce the bulk payment request file for the myplace provider portal, which needs no NDIA approval. Direct API access means Digital Partnership Office approval, cyber clearance such as ISO 27001 and keeping data in Australia. Since 1 December 2026, claims on either route must go in within 90 days."
 method:
   - "Claiming routes come from the NDIA's How to make a payment request page (last updated 9 December 2026). Payment times and the 90 day rule come from its Guide to getting paid (last updated 9 December 2026) and its news item on the new 90 day claiming timeframe (last updated 11 December 2026). All were read on 30 December 2026."
-  - "File rules come from the December 2025 edition of the NDIA's myplace Bulk payment requests self help guide. The payment request page links to a newer edition dated 9 December 2026, which we could not open, so check it for changes before you build."
-  - "API access steps come from the NDIA's Connecting to our application programming interfaces page (last updated 2 December 2026), an earlier version of it current as of 19 June 2024, and the API Developer Portal terms of use (last updated 8 November 2023). We did not read the questionnaire, cyber clearance or terms documents the page links to."
+  - "File rules come from the December 2026 edition of the NDIA's myplace Bulk payment requests self help guide, read on 1 January 2027 from the link on its provider portals page. Compared with the December 2025 edition, the only rule that changed is error C39, which moved from 2 years to 90 days."
+  - "API access steps come from the NDIA's Connecting to our application programming interfaces page (last updated 2 December 2026) and the API Developer Portal terms of use (last updated 8 November 2023). We did not read the questionnaire, cyber clearance or terms documents the page links to."
   - "Build ranges come from our API integration cost guide: typical effort at Australian agency day rates, AUD, ex GST. Certification and testing ranges come from our SOC 2 vs ISO 27001 and penetration testing guides. They are ranges, not quotes. The worked example is hypothetical."
   - "This page is general information about software integration, not legal, billing or compliance advice. Check the NDIA's current guidance and your own obligations."
 faqs:
@@ -26,7 +26,7 @@ faqs:
   - q: "How quickly are NDIS claims paid?"
     a: "The NDIA says valid claims from providers recorded as my providers are usually paid within 2 to 3 business days. It can take about 10 business days if you are not recorded as a my provider, or if the NDIA needs to check the claim is accurate."
   - q: "Does one rejected line hold up a whole bulk upload?"
-    a: "No. The NDIA says that if a claim in a bulk upload is reviewed, only that claim is held and the others are paid in line with its payment terms. The 2025 self help guide says rejected claims can't be fixed in the portal: correct only the failed rows and upload them in a file with a new name."
+    a: "No. The NDIA says that if a claim in a bulk upload is reviewed, only that claim is held and the others are paid in line with its payment terms. The December 2026 self help guide says rejected claims can't be fixed in the portal: correct only the failed rows and upload them in a file with a new name."
 sources:
   - title: "How to make a payment request"
     url: "https://ndis.gov.au/providers/pricing-and-payments/payments/how-make-payment-request"
@@ -43,14 +43,11 @@ sources:
   - title: "What is a manual payment review"
     url: "https://ndis.gov.au/providers/pricing-and-payments/payments/what-manual-payment-review"
     publisher: "National Disability Insurance Agency"
-  - title: "myplace provider portal: Bulk payment requests self help guide (December 2025)"
-    url: "https://ndis.gov.au/media/7249/download"
+  - title: "myplace provider portal: Bulk payment requests self help guide (December 2026)"
+    url: "https://www.ndis.gov.au/sites/default/files/documents/2026-12/Bulk-payment-request-self-help-guide-for-providers.pdf"
     publisher: "National Disability Insurance Agency"
   - title: "Connecting to our application programming interfaces"
     url: "https://ndis.gov.au/providers/working-provider/working-ndis/how-connect-our-systems"
-    publisher: "National Disability Insurance Agency"
-  - title: "Connecting with NDIA systems (version current as of 19 June 2024)"
-    url: "https://ndis.gov.au/print/pdf/node/4554"
     publisher: "National Disability Insurance Agency"
   - title: "API Developer Portal terms of use"
     url: "https://apiportal.ndis.gov.au/tsandcs"
@@ -102,7 +99,7 @@ The NDIA also says that over the past 2 financial years more than 265,000 high r
 
 ## What does the bulk payment request file need?
 
-**One row per payment request, in the NDIA's template columns, saved as a comma delimited CSV with a short, unique file name.** The NDIA's payment request page says you must use the bulk payment request for supports delivered to participants with plans in its new computer system, and that for NDIA managed and plan managed participants on those plans you must be recorded as a my provider. A checklist drawn from the December 2025 edition of the self help guide:
+**One row per payment request, in the NDIA's template columns, saved as a comma delimited CSV with a short, unique file name.** The NDIA's payment request page says you must use the bulk payment request for supports delivered to participants with plans in its new computer system, and that for NDIA managed and plan managed participants on those plans you must be recorded as a my provider. A checklist drawn from the December 2026 edition of the self help guide:
 
 - [ ] Columns in the template's order: RegistrationNumber, NDISNumber, SupportsDeliveredFrom, SupportsDeliveredTo, SupportNumber, ClaimReference, Quantity, Hours, UnitPrice, GSTCode, AuthorisedBy, Participant Approved, InKind Funding Program, ClaimType, CancellationReason, ABN of Support Provider. Don't delete any template columns.
 - [ ] Up to 5,000 rows per file, within a 10MB limit.
@@ -115,7 +112,7 @@ The NDIA also says that over the past 2 financial years more than 265,000 high r
 - [ ] An ABN for plan managed claims.
 - [ ] Dates as YYYY-MM-DD. The guide's field table also accepts DD-MM-YYYY, but its error messages ask for YYYY-MM-DD, and it warns that Excel reformats dates if anyone opens and edits the file.
 
-After upload, the guide says processing may not be immediate. Each file ends as SUCCESSFUL or ERROR, and an error file comes back with the same rows plus a first column listing the errors. Your system should import that file, mark each failed line, and put it in front of the person who can fix it. The guide says a corrected file must have a new name and hold only the failed rows, and a rejected claim has to be recreated rather than edited.
+After upload, the guide says processing may not be immediate. Each file ends as SUCCESSFUL or ERROR, and an error file comes back with the same rows plus a first column listing the errors. Your system should import that file, mark each failed line, and put it in front of the person who can fix it. The guide says a corrected file must have a new name and hold only the failed rows, and a rejected claim has to be recreated rather than edited. Build a check for error C39 too: the guide now lists it for claims more than 90 days after the support start date, so count the days from the start of the support, not the end.
 
 ### Worked example: file size and timing under the 90 day rule
 
@@ -150,7 +147,7 @@ The cyber clearance standards the page lists:
 | Secure coding | Where appropriate |
 | Penetration testing | Where appropriate |
 
-The page does not list fees or assessment timeframes, and it doesn't list which APIs exist: it describes access to specific NDIA data for approved applicants, with the detail in the technical pack. An earlier version of the page, current as of 19 June 2024, said applying doesn't guarantee access and that entities had to test against all NDIA APIs regardless of their own needs. Confirm the claiming services you need with the Digital Partnership Office before you plan a project around them.
+The page does not list fees or assessment timeframes, and it doesn't list which APIs exist: it describes access to specific NDIA data for approved applicants, with the detail in the technical pack. Confirm the claiming services you need with the Digital Partnership Office before you plan a project around them.
 
 Software developers are treated differently. The NDIA says aggregators must partner with a registered provider and complete additional cyber security activities. A provider that doesn't want to go through clearance itself can use indirect integration: it connects through an aggregator that is already an NDIA digital partner, which applies on its behalf, and the NDIA runs a technical review.
 
