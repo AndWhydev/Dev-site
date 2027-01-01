@@ -121,8 +121,6 @@ Holding funds until a job is done is a common need. Stripe's manual payouts let 
 
 The legal question sits underneath. Under the Corporations Act, a facility through which people make non cash payments can be a financial product, and ASIC's RG 185 sets out how it regulates those facilities and the relief it grants. Whether your flow raises a licensing question depends on who holds the money, for how long and on whose behalf. This is not a box to tick at the end.
 
-Scott, who runs an online marketplace, found this out before launch. In his words: "They found an issue with how we were handling other people's money that could have resulted in our payment provider freezing their account. There was also a licensing and classification issue I didn't even know existed." His full story is on our [client stories page](/client-stories).
-
 If buyers pay by bank transfer rather than card, our [PayTo integration guide](/guides/payto-integration) covers the account to account option.
 
 ## What does the Sharing Economy Reporting Regime require?

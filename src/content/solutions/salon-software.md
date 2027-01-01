@@ -22,7 +22,7 @@ faqs:
   - q: "How much does a branded salon booking app cost?"
     a: "As an indicative market range, a branded app built on your booking platform's API sits around $40,000 to $100,000 (AUD, ex GST), depending on features and how complete the API is. For most single salons, the platform's own client app is the better value. A branded app tends to pay off for groups with a strong brand and loyal regulars."
   - q: "Have you built software for salons before?"
-    a: "Yes, on a small scale. Helen, a hairdresser on the Central Coast, was tracking bookings and client details by hand, and we set up one place for her client records, history and past appointments. Her story is on our client stories page. We haven't built for a multi salon group yet, and we'll say so plainly if you are one."
+    a: "Not yet, and we'd rather say so plainly. Bookings, client records, reminders and payments are common parts of custom software in many industries, and the Discovery Audit checks whether a build makes sense for you before you commit."
 sources:
   - title: "Unfair contract terms"
     url: "https://www.accc.gov.au/business/selling-products-and-services/unfair-contract-terms"
@@ -159,4 +159,4 @@ The API is the main cost driver. A documented API keeps work small; scraping exp
 
 We start with a Development Consult to find where time or money leaks. If a build looks worthwhile, a paid Discovery Audit checks your platform's API and your pay rules, then you get a fixed price Schedule of Work with three options: The Minimum, The Recommended and The Complete. Senior engineers lead every build, with updates every Tuesday and Friday during Sydney business hours.
 
-Our closest work is Helen, a Central Coast hairdresser, whose bookings and client records we moved out of handwritten notes into one system; you can watch her story on our [client stories page](/client-stories). We haven't built for a salon group, and we'll tell you if better setup of your current platform would do the job. This page is general information, not legal advice.
+We haven't built for a salon group, and we'll tell you if better setup of your current platform would do the job. This page is general information, not legal advice.

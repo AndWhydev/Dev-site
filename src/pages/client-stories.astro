@@ -47,25 +47,10 @@ const written: Record<string, Written> = {
     did: 'We automated some of the services she provides and built a website that processes most of her payments, set up so it is legally sound.',
     result: 'She no longer processes payments by hand. The website does it automatically, which frees up time for her clients and her business, and she says she no longer needs to do half the things she used to.',
   },
-  dave: {
-    problem: 'After a full day on the tools, Dave was doing his own bookings, invoicing and chasing work at night, which turned his days into 15 to 16 hours of work. A platform he had paid another company to build made things messier and slower, not easier.',
-    did: 'We came in with no blame, dug into the existing platform, told him straight how it was and how it could be fixed, then fixed his invoicing and lead chasing and smoothed out the processes.',
-    result: 'His platform finally works and he can book his clients. He trusts it now, and is confident clients are not going missing and that he will get paid on time.',
-  },
   kawkab: {
     problem: 'Their website was outdated, and managing products and online orders had become difficult and time consuming.',
     did: 'We listened to what the business needed, explained everything clearly, organised the website properly, improved things they had not considered and kept making changes until they were happy.',
     result: 'The website is more professional, easier for customers to use and much easier to manage. Kawkab says it has saved them a lot of time and improved the online side of the business.',
-  },
-  nat: {
-    problem: 'Nat runs an online health and fitness coaching business that holds a lot of client information. Nat would hear about companies getting hacked, so security was always in the back of Nat\'s mind.',
-    did: 'We tried to break into the business\'s systems the way a real attacker would, found a security hole, fixed it and put monitoring in place to keep watch from here on.',
-    result: 'Peace of mind, knowing a team that understands security is looking after the business and its client data.',
-  },
-  img6966: {
-    problem: 'Scott\'s marketplace takes payments from customers and passes the money on to the people providing the service. Everything seemed to be working, so he had not given the payment side much thought.',
-    did: 'We insisted on properly auditing the setup first. We found an issue with how the business handled other people\'s money that could have led its payment provider to freeze the account, plus a licensing and classification issue he did not know existed, and restructured how the money moves.',
-    result: 'The problems were caught before the marketplace properly launched, and everything is now set up the way it should be.',
   },
   whatsapp: {
     problem: 'At Commercial Floorcoverings Australia, every quote took real time and effort, and quoting kept the business tied to the Sydney area.',
@@ -76,11 +61,6 @@ const written: Record<string, Written> = {
     problem: 'Ebony had a clear vision for her early childhood compliance platform and wanted an MVP to validate the problem and hopefully seek investment. She came from a background outside tech.',
     did: 'We worked on the project as if it were our own, explained things in ways she could understand, gave advice beyond software on direction and what was realistic, and made time for meetings and calls after hours around her schedule.',
     result: 'She now has a working product. She says her experience and her product would not have been the same with another team.',
-  },
-  option2: {
-    problem: 'Helen was keeping track of client bookings and client information by hand, and it was becoming very time consuming.',
-    did: 'We listened to what she needed, explained everything without the tech talk, and set up one place to store all her client information, including client history and previous appointments.',
-    result: 'Everything runs more smoothly. She spends far less time on admin and much more time with her clients.',
   },
 };
 
@@ -99,20 +79,6 @@ const more: Record<string, Pick<Written, 'headline' | 'pains' | 'journey'>> = {
       "Andy stayed involved at every step of the way."
     ]
   },
-  "img6966": {
-    "headline": "The payments audit that saved a marketplace before it launched.",
-    "pains": [
-      "Everything seemed to be working, so the payment side had not been given much thought.",
-      "How the platform handled other people's money could have led the payment provider to freeze the account.",
-      "There was a licensing and classification issue the business did not know existed."
-    ],
-    "journey": [
-      "We insisted on properly auditing the setup before building anything further.",
-      "We found the money handling issue and the licensing and classification issue.",
-      "We restructured how the money moves through the platform.",
-      "It was all caught before the marketplace properly launched."
-    ]
-  },
   "ebony": {
     "headline": "From a founder's vision to a working early childhood compliance platform.",
     "pains": [
@@ -126,33 +92,6 @@ const more: Record<string, Pick<Written, 'headline' | 'pains' | 'journey'>> = {
       "We told her things she did not want to hear, but needed to.",
       "We made time for meetings and calls after hours, around her schedule.",
       "We built the MVP and treated the project like our own."
-    ]
-  },
-  "dave": {
-    "headline": "Rescuing a bookings and invoicing platform another provider left in a mess.",
-    "pains": [
-      "Days of 15 to 16 hours, with admin done at night after site work.",
-      "A platform he had paid another company to build was clunky and made his job longer.",
-      "Worry that clients were going missing and that he would not get paid on time."
-    ],
-    "journey": [
-      "Straight conversations, with no sales pitch and no pushing.",
-      "We came in with no blame and dug into the existing platform.",
-      "We told him straight how it was and how it could be fixed.",
-      "We fixed his invoicing and lead chasing and smoothed out his processes."
-    ]
-  },
-  "nat": {
-    "headline": "We broke in before someone else could.",
-    "pains": [
-      "The business manages a lot of sensitive client information.",
-      "Hearing about companies getting hacked kept security in the back of Nat's mind."
-    ],
-    "journey": [
-      "We tried to break into the systems the way a real attacker would.",
-      "We found a security hole.",
-      "We fixed it.",
-      "We put monitoring in place to keep watch from here on."
     ]
   },
   "britney": {
@@ -181,24 +120,11 @@ const more: Record<string, Pick<Written, 'headline' | 'pains' | 'journey'>> = {
       "We kept making changes until they were happy with the result."
     ]
   },
-  "option2": {
-    "headline": "Less admin, more time with clients.",
-    "pains": [
-      "Client bookings and information tracked by hand.",
-      "Admin was becoming very time consuming.",
-      "Not techy, so software needed to be explained simply."
-    ],
-    "journey": [
-      "We listened to what she needed.",
-      "We explained everything in plain language, with no tech talk.",
-      "We set up one place for all her client information, including client history and previous appointments."
-    ]
-  }
 };
 for (const k of Object.keys(more)) Object.assign(written[k], more[k]);
 
 // Strongest commercial stories first on this page.
-const storyOrder = ['whatsapp', 'img6966', 'ebony', 'dave', 'nat', 'britney', 'kawkab', 'option2'];
+const storyOrder = ['whatsapp', 'ebony', 'britney', 'kawkab'];
 const orderedStories = [...stories].sort((a, b) => storyOrder.indexOf(a.file) - storyOrder.indexOf(b.file));
 
 const showcaseCategories = [
