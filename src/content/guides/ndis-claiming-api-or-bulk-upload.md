@@ -6,7 +6,7 @@ description: "How custom NDIS software claims: the myplace bulk payment file, ND
 eyebrow: "Integration guide"
 category: australia
 published: 2026-12-30
-updated: 2027-01-01
+updated: 2027-01-02
 summary: "Most providers with their own system should have it produce the bulk payment request file for the myplace provider portal, which needs no NDIA approval. Direct API access means Digital Partnership Office approval, cyber clearance such as ISO 27001 and keeping data in Australia. Since 1 December 2026, claims on either route must go in within 90 days."
 method:
   - "Claiming routes come from the NDIA's How to make a payment request page (last updated 9 December 2026). Payment times and the 90 day rule come from its Guide to getting paid (last updated 9 December 2026) and its news item on the new 90 day claiming timeframe (last updated 11 December 2026). All were read on 30 December 2026."
@@ -16,7 +16,7 @@ method:
   - "This page is general information about software integration, not legal, billing or compliance advice. Check the NDIA's current guidance and your own obligations."
 faqs:
   - q: "Can a small NDIS provider claim without any NDIA integration?"
-    a: "Yes. The NDIA says all claims are submitted in the myplace provider portal, either one at a time through the payment request tile or as a file through the bulk payment request upload tile. Your own system can produce that file, and a staff member uploads it. No API approval is needed for that route."
+    a: "Yes. The NDIA says all claims are submitted in the myplace provider portal, either one at a time through the payment request tile or as a file through the bulk payment request upload tile. For participants with plans in the NDIA's new computer system, it has to be the bulk upload. Your own system can produce that file, and a staff member uploads it. No API approval is needed for that route."
   - q: "What happens to an NDIS claim lodged after 90 days?"
     a: "From 1 December 2026 the NDIA says claims submitted more than 90 days after the support was delivered won't be paid unless exceptional circumstances apply. You can lodge a claim and payment enquiry with evidence, but the NDIA says that doesn't guarantee payment, and service dates must not be changed to bring a claim inside the timeframe."
   - q: "Do we need ISO 27001 to get NDIA API access?"
@@ -112,7 +112,7 @@ The NDIA also says that over the past 2 financial years more than 265,000 high r
 - [ ] An ABN for plan managed claims.
 - [ ] Dates as YYYY-MM-DD. The guide's field table also accepts DD-MM-YYYY, but its error messages ask for YYYY-MM-DD, and it warns that Excel reformats dates if anyone opens and edits the file.
 
-After upload, the guide says processing may not be immediate. Each file ends as SUCCESSFUL or ERROR, and an error file comes back with the same rows plus a first column listing the errors. Your system should import that file, mark each failed line, and put it in front of the person who can fix it. The guide says a corrected file must have a new name and hold only the failed rows, and a rejected claim has to be recreated rather than edited. Build a check for error C39 too: the guide now lists it for claims more than 90 days after the support start date, so count the days from the start of the support, not the end.
+After upload, the guide says processing may not be immediate. Each file ends as SUCCESSFUL or ERROR, and an error file comes back with the same rows plus a first column listing the errors. Your system should import that file, mark each failed line, and put it in front of the person who can fix it. The guide says a corrected file must have a new name and hold only the failed rows, and a rejected claim has to be recreated rather than edited. Build a check for error C39 too: the guide now lists it for claims more than 90 days after the support start date, so count the days from the start of the support, not the end. The NDIA's public notice counts from delivery, so for a support that runs over several days, work to the earlier date.
 
 ### Worked example: file size and timing under the 90 day rule
 

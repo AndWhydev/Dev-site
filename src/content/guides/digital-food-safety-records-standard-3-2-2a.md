@@ -6,12 +6,12 @@ description: "Digital logs can meet Standard 3.2.2A if they hold what FSANZ asks
 eyebrow: "Hospitality and food service"
 category: australia
 published: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-02
 summary: "Yes. Standard 3.2.2A lets a record be a document in any form, including electronic, and FSANZ's templates are optional. Category one businesses must keep records of prescribed activities for 3 months. For most venues a subscription app is cheaper than building; a custom build pays only at scale or inside a wider system."
 method:
   - "The record requirement, retention period and list of prescribed provisions come from the legal text of Standard 3.2.2A (F2022L01589) on the Federal Register of Legislation, read on 29 December 2026."
   - "What each record should show, how often to record and the note that templates are optional come from FSANZ's guide to Standard 3.2.2A and its evidence tool page. Food safety supervisor details also draw on WA Health's food safety management tools FAQs (last reviewed 17 November 2025). All were read on 29 December 2026."
-  - "Vendor prices are list prices read on 29 December 2026 from Safe Food Pro, FoodDocs and Thermalog. Squizify's add on details come from its Capterra Australia listing. Prices change; check the vendor before you budget."
+  - "Vendor prices are list prices read on 29 December 2026 from Safe Food Pro, FoodDocs and Thermalog. Squizify's details come from its Capterra Australia listing, read on 2 January 2027. Prices change; check the vendor before you budget."
   - "Build costs are indicative day ranges at an assumed agency rate of $1,100 to $1,500 a day (AUD, ex GST), with the arithmetic shown. They are not quotes. The six venue comparison is hypothetical."
   - "Thermalog's table labels its monthly sensor fees inc GST, so the sensor fee lines mix in a small GST amount, under $400 over three years in the worked example. Everything else is ex GST."
 faqs:
@@ -138,7 +138,7 @@ For the display line, many kitchens use the 2 hour / 4 hour rule, which FSANZ ca
 | FSANZ templates on paper or a spreadsheet | Free | Appendix 8 of FSANZ's guide; state and council regulators also publish templates |
 | FoodDocs Standard | $69 per location a month | The page shows "$" without naming a currency and says prices exclude VAT; a free HACCP plan builder tier is also listed |
 | Safe Food Pro Professional | $102 AUD per site a month, or $91 a month paid annually, ex GST | Checklists, team management and reporting; group reporting across sites is on the Premium plan, price on application |
-| Squizify | Not published | Per site subscription with modular add ons, including Bluetooth temperature probes, per its Capterra listing |
+| Squizify | Not published | Smart sensors, digital checklists and reporting for multi site food businesses, per its Capterra listing |
 | Thermalog sensors, five sensor kitchen | $1,256 ex GST upfront, about $20 a month | A cloud gateway is $361 ex GST and each sensor is $4 a month, per its published 2026 cost guide |
 
 Check two things before you sign. First, whether the app accepts the sensors and probes you want, since some vendors sell their own hardware. Second, whether group reporting sits on a higher plan, because that is usually the feature a multi venue owner is paying for.

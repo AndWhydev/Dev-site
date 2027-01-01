@@ -6,12 +6,12 @@ description: "MedAdvisor or a custom pharmacy app in Australia: ADHA eScript con
 eyebrow: "Build or buy"
 category: compare
 published: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 summary: "Most independent pharmacies should stay on MedAdvisor or a similar product: it is conformant for electronic prescriptions, connected to over 90% of pharmacies by its own count, and costs a monthly subscription. A custom app makes sense for a banner group that wants its own brand, loyalty and bookings, and can fund conformance, support and installs across many stores."
 method:
   - "MedAdvisor's features, scale and pricing model come from its pharmacy platform and About us pages, read on 31 December 2026. Neither shows a publication date. Its pricing link opened a contact page, and the pages say only that pharmacies pay a monthly subscription, so no MedAdvisor price appears here."
   - "Dispense integration claims come from Fred IT Group's marketplace listing for MedAdvisor PlusOne (last modified March 2024), read on 31 December 2026. The TerryWhite Chemmart customisation comes from a Pulse+IT article dated 25 October 2017."
-  - "Conformance steps come from the Australian Digital Health Agency's mobile application process (updated 31 January 2024) and mobile intermediary process (updated 10 March 2025). Product names come from its Electronic Prescribing Conformance Register generated on 22 December 2025, the newest edition we could open. All read on 31 December 2026; check the current register before you plan."
+  - "Conformance steps come from the Australian Digital Health Agency's mobile application process (updated 31 January 2024) and mobile intermediary process (updated 10 March 2025). Product names come from its Electronic Prescribing Conformance Register generated on 17 December 2026, read on 2 January 2027. Check the current register before you plan."
   - "Advertising limits come from the TGA's Can I advertise this therapeutic good to the public? tool, read as a copy printed on 14 September 2024. Privacy coverage comes from two OAIC pages read on 31 December 2026."
   - "Build, maintenance and running cost ranges come from our app development cost and app running cost guides (AUD, ex GST). The three year example is hypothetical, its inputs are assumptions, and it is a planning figure, not a quote."
 faqs:
@@ -46,8 +46,11 @@ sources:
   - title: "Electronic prescribing: mobile intermediary system conformance process"
     url: "https://implementer.digitalhealth.gov.au/resources/electronic-prescribing-mobile-intermediary-system-conformance-process"
     publisher: "Australian Digital Health Agency"
-  - title: "Electronic Prescribing Conformance Register (generated 22 December 2025)"
-    url: "https://www.digitalhealth.gov.au/sites/default/files/documents/ep-conformance-register-20251223.pdf"
+  - title: "Electronic Prescribing Conformance Register (generated 17 December 2026)"
+    url: "https://implementer.digitalhealth.gov.au/system/files/documents/ep-conformance-register.pdf"
+    publisher: "Australian Digital Health Agency"
+  - title: "Electronic prescribing: Conformance Profile 2.3 sunsetting (letter to industry, 25 June 2026)"
+    url: "https://implementer.digitalhealth.gov.au/system/files/documents/electronic-prescribing-cp2.3-sunsetting-industry-letter-25-june-2026.pdf"
     publisher: "Australian Digital Health Agency"
   - title: "Can I advertise this therapeutic good to the public?"
     url: "https://www.tga.gov.au/resources/can-i-advertise-therapeutic-good-public"
@@ -119,7 +122,9 @@ There are two processes, and which one you follow depends on what you build:
 | 6 | Email the Conformance Vendor Declaration to the Agency | Same |
 | 7 | Deploy once told you are on the register | Same |
 
-Neither Agency page states fees or a timeframe, so ask the provider who runs your assessment for both. The register shows the route is well travelled. The edition generated on 22 December 2025 lists about 30 mobile applications, including the MedAdvisor App, myTWC Mobile from TerryWhite Chemmart, Chemist Select, Medmate and Healthengine. Several intermediaries, including Oexa Managed Intermediary, Openpharmacy API and Scrypt Lite, are marked as a connection service; ask those providers whether your app can connect through them before you budget to build your own.
+Neither Agency page states fees or a timeframe, so ask the provider who runs your assessment for both. The register shows the route is well travelled. The edition generated on 17 December 2026 lists more than 30 mobile applications, including the MedAdvisor App, myTWC Mobile from TerryWhite Chemmart, Medmate Connect, HotDoc and Healthengine. Several intermediaries, including Oexa Managed Intermediary, Openpharmacy API and Scrypt Lite, are marked as a connection service; ask those providers whether your app can connect through them before you budget to build your own.
+
+**Check the profile version as well as the name.** The Agency is retiring Conformance Profile 2.3. Its June 2026 letter to industry says connections still using it will be disabled after 31 March 2027, and the register shows that end date against older versions such as MedAdvisor App 7.0 and myTWC Mobile 1.0.0. Choose an app or intermediary version registered against profile 3.0.1 or later.
 
 ## What can a pharmacy app say about medicines?
 
@@ -163,7 +168,7 @@ Put your own subscription quote next to that per store figure. For a single stor
 
 ## Is there a middle path?
 
-**Yes: keep the subscription product for scripts, and build only the branded parts it doesn't cover.** Large brands have tried both ends. Pulse+IT reported in October 2017 that MedAdvisor would provide a customised version of its app to TerryWhite Chemmart. The December 2025 conformance register lists TerryWhite Chemmart's own mobile app and intermediaries. The register doesn't say how a group chose its route, so treat these as examples, not a verdict.
+**Yes: keep the subscription product for scripts, and build only the branded parts it doesn't cover.** Large brands have tried both ends. Pulse+IT reported in October 2017 that MedAdvisor would provide a customised version of its app to TerryWhite Chemmart. The December 2026 conformance register lists TerryWhite Chemmart's own mobile app and intermediaries. The register doesn't say how a group chose its route, so treat these as examples, not a verdict.
 
 For most groups, the middle path looks like this:
 

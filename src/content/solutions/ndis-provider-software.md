@@ -4,12 +4,12 @@ metaTitle: "NDIS Provider Software: Build, Buy or Extend?"
 description: "NDIS software for providers: when to buy a platform, when to build or integrate, and the incident, screening and claiming rules your systems must support."
 eyebrow: "Industry solution"
 published: 2026-11-08
-updated: 2026-12-30
+updated: 2027-01-02
 summary: "Most NDIS providers, especially small ones, should buy an established NDIS platform rather than build their own. Custom software earns its place around that platform: integrations with payroll, accounting and rostering, reporting the platform cannot do, connection to the NDIA's APIs through an approved route, and AI that drafts notes or reads documents for staff to check. Whatever you run, it has to evidence the NDIS Practice Standards, support incident reporting to the NDIS Commission within 24 hours for most reportable incidents, track worker screening, and cope with claiming through the myplace and my NDIS provider portals."
 takeaways:
   - "Buy a recognised NDIS platform first if you are a small or mid sized provider; build only the gaps it cannot fill."
   - "Most reportable incidents must be notified to the NDIS Commission within 24 hours of a registered provider becoming aware; unauthorised restrictive practices without harm within 5 business days."
-  - "Payment requests must be made within 2 years of a support being delivered, and claims for participants with plans in the NDIA's new computer system must use the bulk payment request upload."
+  - "Since 1 December 2026 claims must be submitted within 90 days of a support being delivered, unless exceptional circumstances apply, and claims for participants with plans in the NDIA's new computer system must use the bulk payment request upload."
   - "Software developers (aggregators) can only access the NDIA's APIs by partnering with a registered provider and completing extra cyber security activities."
   - "From 1 July 2026, supported independent living (SIL) and NDIS digital platform providers must register with the NDIS Commission."
 faqs:

@@ -6,7 +6,7 @@ description: "From 1 July 2027 mandatory booking, service and delivery fees must
 eyebrow: "Australian regulation"
 category: australia
 published: 2026-12-28
-updated: 2026-12-28
+updated: 2027-01-02
 summary: "From 1 July 2027, new section 48A of the Australian Consumer Law requires any mandatory per transaction charge, such as a booking, service or delivery fee, to be shown beside every base price a consumer sees, not revealed at checkout. For software, fee rules must feed listing, menu, search and cart screens, not only the payment step."
 method:
   - "The rule's wording, exclusions, scope and commencement come from the Competition and Consumer Amendment (Unfair Trading Practices) Act 2026 (No. 64, 2026) on the Federal Register of Legislation, read on 28 December 2026, with the Parliamentary Library's Bills Digest No. 58 of 2025 to 26 for context."
@@ -26,7 +26,7 @@ faqs:
   - q: "How do we show a delivery fee that depends on the address?"
     a: "Where the amount can't be calculated yet, section 48A asks for the method for calculating it instead. In practice that means a line next to the price such as a delivery fee per order based on postcode, with a link to the rates, and a note that it isn't included. Allens gives the example of a delivery fee that applies to delivery but not pickup, which is a charge that may be payable."
   - q: "What happens if we get it wrong?"
-    a: "Section 48A carries a pecuniary penalty. Allens describes the corporate maximum under the new regime as the greater of $100 million, three times the benefit or 30% of turnover per contravention. Even before July 2027 the ACCC acts on drip pricing under existing law: Dendy paid a $19,800 infringement notice in 2025."
+    a: "Section 48A carries a pecuniary penalty. Since 28 March 2026 the corporate maximum under the Australian Consumer Law is the greater of $100 million or three times the benefit, or 30% of adjusted turnover if a court can't work out the benefit. Even before July 2027 the ACCC acts on drip pricing under existing law: Dendy paid a $19,800 infringement notice in 2025."
 sources:
   - title: "Competition and Consumer Amendment (Unfair Trading Practices) Act 2026"
     url: "https://www.legislation.gov.au/C2026A00064/asmade"
@@ -46,6 +46,9 @@ sources:
   - title: "Australia's new unfair trading practices regime: what businesses need to know"
     url: "https://www.allens.com.au/insights-news/insights/2026/07/australias-new-unfair-trading-practices-regime-what-businesses-need-to-know/"
     publisher: "Allens"
+  - title: "Penalties increased to $100 million for breaches of the Australian Consumer Law"
+    url: "https://www.dwfoxtucker.com.au/2026/04/penalties-increased-to-100million-for-breaches-australian-consumer-law"
+    publisher: "DW Fox Tucker"
   - title: "Dark patterns, drip pricing and dodgy subscriptions: Australia's new Unfair Trading Practices Act explained"
     url: "https://www.claytonutz.com/insights/2026/october/dark-patterns-drip-pricing-and-dodgy-subscriptions-australia-s-new-unfair-trading-practices-act-explained"
     publisher: "Clayton Utz"
@@ -141,8 +144,10 @@ Two smaller details matter too. The disclosure must be legible and prominent, so
 
 | Example | Base price shown | Disclosure beside it | Arithmetic for a typical order |
 |---|---|---|---|
-| A theatre selling tickets online with a $3.50 booking fee per order | $45 per ticket | "Plus a $3.50 booking fee per order. Not included in the ticket price." | 2 tickets: 2 × $45 = $90; $90 + $3.50 = $93.50 |
+| A theatre selling tickets online with a $3.50 booking fee per order | $45 per ticket, with "$48.50 total for one ticket" shown just as prominently | "A $3.50 booking fee applies per order. Not included in the $45 ticket price." | 2 tickets: 2 × $45 = $90; $90 + $3.50 = $93.50 |
 | A café ordering app with a $6.95 delivery fee and free pickup | $19 per meal | "Delivery orders pay a $6.95 delivery fee per order. Pickup is free. Not included in the meal price." | 2 meals delivered: 2 × $19 = $38; $38 + $6.95 = $44.95. Pickup: $38 |
+
+The theatre can't avoid the fee on any order, so it also shows the lowest total a customer could pay. The ACCC says a price without a mandatory booking fee needs the price with the fee displayed just as prominently. The café can show $19 on its own because pickup is free.
 
 In both cases the fee rule is a fact the system holds, so every screen can print the same sentence. Some businesses will decide the cleaner answer is to drop the separate fee and lift the base price: on the theatre example, a single ticket with the fee built in would be $45 + $3.50 = $48.50. That is a pricing decision, but it removes most of the build.
 
