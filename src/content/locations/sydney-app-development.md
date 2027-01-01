@@ -167,7 +167,7 @@ Private sector apps in health, finance and education carry their own obligations
 
 AWLabs is a Sydney company based in Five Dock. Our founder, Andy Taleb, has been building software professionally since 2019 and has run the sister company All Webbed Up since 2021. AWLabs launched in mid 2026 as a partnership with a group of experienced developers and founders, and works with Sydney SMBs and enterprise teams.
 
-1. **Development Consult.** A 15 minute phone call, or a Zoom with Andy, to understand the app and whether we're the right team.
+1. **Development Consult.** A 15 minute phone call with our team to understand the app and whether we're the right team.
 2. **Discovery Audit.** A paid, fixed fee step, credited in full against the build, that settles scope, platforms, integrations and the account setup.
 3. **Schedule of Work.** A fixed price with three options: The Minimum, The Recommended and The Complete.
 4. **Build.** Senior engineers lead the build, with updates every Tuesday and Friday, Sydney time, and test builds on your own devices.

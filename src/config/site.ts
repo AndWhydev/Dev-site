@@ -19,8 +19,10 @@ export const GOOGLE_ADS_SEND_TO = 'AW-18585307986/onkSCJuGpr0dENKWlZ5F';
  * GoHighLevel Inbound Webhook (Automation > Workflow > trigger "Inbound
  * Webhook"). Every enquiry form submit is also posted here with the lead
  * tracking fields; the workflow maps them onto the contact. Empty = off.
+ * Workflow #1.2 Website lead (762e61db), built 27 Dec 2026. It maps exactly
+ * the 15 keys LeadForms sends; add a key here only with a GHL field for it.
  */
-export const GHL_LEAD_WEBHOOK_URL = '';
+export const GHL_LEAD_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/n4zX24uacXjvKlGwea8Y/webhook-trigger/e873d838-e0b4-4798-8c8a-6cb57d7800bc';
 
 /** Google Search Console verification (URL prefix property https://www.awlabs.com.au/). Empty = no tag. */
 export const GOOGLE_SITE_VERIFICATION = 'gVVQYTBjtyG8frPX13rEI7W8syBfLByz93zkIh-q07w';

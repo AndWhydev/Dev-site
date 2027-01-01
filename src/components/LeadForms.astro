@@ -12,26 +12,21 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
 <!-- Booking -->
 <div class="form-card booking-card" id="book">
   <h2>Book a Time</h2>
-  <p class="form-sub">Pick whichever suits you. The calendar opens in a new tab, with times in your local time zone.</p>
+  <p class="form-sub">The calendar opens in a new tab, with times in your local time zone.</p>
   <div class="booking-options">
     <a class="booking-option" href="https://links.awlabs.com.au/widget/bookings/discovery-call-awu" target="_blank" rel="noopener">
       <span class="booking-option-title">Phone call</span>
-      <span class="booking-option-note">A 15 minute Development Consult by phone. We'll ring you at the time you choose.</span>
-      <span class="booking-option-cta">Choose a time <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></span>
-    </a>
-    <a class="booking-option" href="https://links.awlabs.com.au/widget/bookings/dam-call-awlabs" target="_blank" rel="noopener">
-      <span class="booking-option-title">Zoom with Andy</span>
-      <span class="booking-option-note">A Zoom meeting with Andy, about an hour. The link is in your confirmation email.</span>
+      <span class="booking-option-note">A 15 minute Development Consult by phone with our team. We'll ring you at the time you choose.</span>
       <span class="booking-option-cta">Choose a time <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></span>
     </a>
   </div>
   <div class="after-book">
     <h3>What happens after you book</h3>
     <ol>
-      <li>You get a confirmation email with your time. For Zoom, the meeting link is in it.</li>
-      <li>At that time we ring you, or Andy meets you on Zoom.</li>
+      <li>You get a confirmation email with your time.</li>
+      <li>At that time we ring you.</li>
       <li>We talk through what you want to build and tell you honestly whether we are the right fit.</li>
-      <li>If we are, we explain the next step, the Discovery Audit, and send you the details in writing.</li>
+      <li>If we are, we book you a Zoom with Andy and explain the next step, the Discovery Audit, in writing.</li>
     </ol>
     <p>Need to move your time? Reply to your confirmation email or call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>.</p>
   </div>
@@ -89,9 +84,13 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
         <option>Other</option>
       </select>
     </div>
+    <div class="form-group" id="ai-question-group" hidden>
+      <label for="ai-question">What did you ask the AI? (optional)</label>
+      <input type="text" id="ai-question" name="aiQuestion" maxlength="300" placeholder="e.g. who builds custom booking software in Sydney" autocomplete="off" />
+    </div>
     <div class="form-group">
       <label for="message">Tell Us About Your Project *</label>
-      <textarea id="message" name="message" required rows="5" placeholder="Describe what you're trying to build or the problem you need to solve. The more context you give, the better prepared we'll be for our call."></textarea>
+      <textarea id="message" name="message" required rows="5" maxlength="5000" placeholder="Describe what you're trying to build or the problem you need to solve. The more context you give, the better prepared we'll be for our call."></textarea>
     </div>
     <div class="form-check">
       <label>
@@ -108,7 +107,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
       <span class="submit-label">Send Message</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
     </button>
-    <p class="form-privacy">Your data is kept strictly confidential. <a href="/privacy">Privacy Policy.</a></p>
+    <p class="form-privacy">By sending this you agree to AW Labs contacting you by email, SMS and phone about your enquiry and our services. You can opt out at any time. <a href="/privacy">Privacy Policy.</a></p>
   </form>
 
   <div id="form-success" class="form-success" tabindex="-1" aria-live="polite" hidden>
@@ -254,6 +253,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     text-align: center;
   }
   .form-success[hidden] { display: none; }
+  .form-group[hidden] { display: none; }
   .form-success a { color: #0d9373; font-weight: 600; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .form-error {
@@ -296,7 +296,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
 
   /* Booking */
   .booking-card { margin-bottom: 1.5rem; scroll-margin-top: 96px; }
-  .booking-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .booking-options { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 0.5rem; }
   .booking-option {
     display: flex; flex-direction: column; gap: 0.5rem;
     padding: 1.25rem; border: 1px solid #1e2d28; border-radius: 12px;
@@ -332,7 +332,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     a.addEventListener('click', () => {
       const ft = getFirstTouch();
       const u = new URL(a.href);
-      Object.entries({ ...leadFields(ft), utm_source: ft.utm_source, utm_medium: ft.utm_medium, utm_campaign: ft.utm_campaign })
+      Object.entries({ ...leadFields(ft), utm_source: ft.utm_source, utm_medium: ft.utm_medium, utm_campaign: ft.utm_campaign, gclid: ft.gclid ?? '' })
         .forEach(([k, val]) => (val ? u.searchParams.set(k, val) : u.searchParams.delete(k)));
       a.href = u.toString();
     });
@@ -341,6 +341,15 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const success = document.getElementById('form-success') as HTMLElement | null;
   const btn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+
+  // Ask what they typed into the AI when they say an AI sent them.
+  const foundSelect = document.getElementById('found') as HTMLSelectElement | null;
+  const aiGroup = document.getElementById('ai-question-group') as HTMLElement | null;
+  const syncAiQuestion = () => {
+    if (aiGroup && foundSelect) aiGroup.hidden = !/AI assistant/.test(foundSelect.value);
+  };
+  foundSelect?.addEventListener('change', syncAiQuestion);
+  syncAiQuestion();
 
   const phoneInput = document.getElementById('phone') as HTMLInputElement | null;
   const emailInput = document.getElementById('email') as HTMLInputElement | null;
@@ -403,8 +412,13 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     messageInput.value = `I'm interested in ${interest}.\n\n`;
   }
 
+  // The last enquiry sent to GoHighLevel and whether it arrived, so a retry after
+  // a failed email doesn't create the lead twice.
+  let ghl: { lead: string; ok: Promise<boolean> } | null = null;
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (btn?.disabled) return; // already sending
     checkPhone();
     checkEmail();
     if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -426,32 +440,50 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
     const fd = new FormData(form);
     const v = (k: string) => String(fd.get(k) || '').trim();
     const ft = getFirstTouch();
+    const aiQuestion = /AI assistant/.test(v('found')) ? v('aiQuestion') : '';
 
     // GoHighLevel: post the lead with its tracking fields to the inbound
     // webhook (keepalive survives the redirect to /thank-you). Independent of
     // the email below, so a failure in one doesn't lose the other.
     if (GHL_LEAD_WEBHOOK_URL) {
-      fetch(GHL_LEAD_WEBHOOK_URL, {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          first_name: v('firstName'),
-          last_name: v('lastName'),
-          email: v('email'),
-          phone: auPhone(v('phone')) ?? v('phone'),
-          budget: v('budget'),
-          message: v('message'),
-          nda_requested: fd.get('nda') ? 'yes' : 'no',
-          interest,
-          page: window.location.pathname,
-          how_did_you_find_us: v('found'),
-          ...leadFields(ft),
-          utm_source: ft.utm_source,
-          utm_medium: ft.utm_medium,
-          utm_campaign: ft.utm_campaign,
-        }),
-      }).catch(() => {});
+      const lead = JSON.stringify({
+        first_name: v('firstName'),
+        last_name: v('lastName'),
+        email: v('email'),
+        phone: auPhone(v('phone')) ?? v('phone'),
+        budget: v('budget'),
+        // GHL maps 15 keys (workflow #1.2); the NDA request, chosen package
+        // and form page go in the message so nothing is lost.
+        message: [
+          interest ? `Interested in: ${interest}` : null,
+          fd.get('nda') ? 'NDA requested before discussing details' : null,
+          `Sent from: ${window.location.pathname}`,
+          '',
+          v('message'),
+        ].filter((l) => l !== null).join('\n'),
+        how_did_you_find_us: v('found'),
+        ai_question: aiQuestion,
+        ...leadFields(ft),
+        utm_source: ft.utm_source,
+        utm_medium: ft.utm_medium,
+        utm_campaign: ft.utm_campaign,
+        gclid: ft.gclid ?? '',
+      });
+      // On a retry, skip this only if GoHighLevel already has the same details.
+      // A slow first attempt gets 3 seconds to report back.
+      const alreadySent = ghl?.lead === lead
+        && (await Promise.race([ghl.ok, new Promise<boolean>((r) => setTimeout(() => r(true), 3000))]));
+      if (!alreadySent) {
+        ghl = {
+          lead,
+          ok: fetch(GHL_LEAD_WEBHOOK_URL, {
+            method: 'POST',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: lead,
+          }).then((r) => r.ok, () => false),
+        };
+      }
     }
     const name = `${v('firstName')} ${v('lastName')}`.trim();
     const subject = `Website enquiry · ${name}`;
@@ -464,9 +496,10 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
       `Phone: ${auPhone(v('phone')) ?? v('phone')}`,
       v('budget') ? `Budget: ${v('budget')}` : null,
       `Found us via: ${v('found')}`,
+      aiQuestion ? `Asked the AI: ${aiQuestion}` : null,
       interest ? `Interested in: ${interest}` : null,
       `Sent from: ${window.location.pathname}`,
-      `First visit: ${ft.source}${ft.referrer ? ` (referrer ${ft.referrer})` : ''}, landed on ${ft.landing_page}`,
+      `Tracked source: ${ft.source}${ft.referrer ? ` (referrer ${ft.referrer})` : ''}, landed on ${ft.landing_page}`,
       ft.utm_campaign || ft.utm_medium ? `Campaign: ${[ft.utm_source, ft.utm_medium, ft.utm_campaign].filter(Boolean).join(' / ')}` : null,
       fd.get('nda') ? 'NDA requested before discussing details' : null,
       '',
@@ -484,13 +517,18 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
       return;
     }
 
+    // A send that hangs for 20 seconds shows the fallback below.
+    const hung = new AbortController();
+    const timer = setTimeout(() => hung.abort(), 20000);
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
+        signal: hung.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: key, subject, from_name: name, replyto: v('email'), message: body }),
       });
       const json = await res.json();
+      clearTimeout(timer);
 
       if (json.success) {
         // Google Ads lead tracking: push the event, then send them to the
@@ -513,6 +551,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../config/site';
         throw new Error('send failed');
       }
     } catch {
+      clearTimeout(timer);
       // Keep what they typed and give them a one tap fallback.
       const mail = `mailto:andy@awlabs.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       showError(`Sorry, your message didn't send. Please try again, <a href="${mail}">email it to us instead</a>, or call <a href="tel:1800714148">1800 714 148</a>.`);
