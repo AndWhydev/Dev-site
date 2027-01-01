@@ -33,7 +33,7 @@ export const LOCAL_ID = `${SITE_URL}/#localbusiness`;
 export const FOUNDER_ID = `${SITE_URL}/team/andy-taleb#person`;
 
 /** AWLabs Google Business Profile. Update the count by hand as reviews come in. */
-export const GOOGLE_REVIEW_COUNT = 37;
+export const GOOGLE_REVIEW_COUNT = 39;
 export const GOOGLE_RATING = 5.0;
 export const GOOGLE_PLACE_ID = 'ChIJ7SB3xTa7EmsRecxLdpkCzIQ';
 export const GOOGLE_MAPS_URL = 'https://maps.google.com/?cid=9569026166393392249';
@@ -65,14 +65,14 @@ export const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/andytaleb/';
 export const PROFILES = {
   instagram: 'https://www.instagram.com/andy_awlabs/',
   googleMaps: GOOGLE_MAPS_URL,
-  linkedin: '', // TODO: LinkedIn company page URL
+  linkedin: 'https://www.linkedin.com/company/awlabsaus',
   youtube: '', // TODO: YouTube channel URL
   clutch: 'https://clutch.co/profile/awlabs',
   goodfirms: 'https://www.goodfirms.co/company/awlabs',
   designrush: '', // TODO: DesignRush profile URL
   yelp: '', // TODO: Yelp business page URL
   bingPlaces: '', // TODO: Bing Places listing URL
-  facebook: '', // TODO: Facebook business page URL
+  facebook: 'https://www.facebook.com/p/Andy-Taleb-AW-Labs-61556526584232/',
   crunchbase: '', // TODO: Crunchbase profile URL
 };
 
